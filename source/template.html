@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Book of Pie</title>
+<meta name="claude:search" content="A complete, printable book that teaches the Pie programming language from hello world to its strangest corners. Chapters cover values, functions, operators, classes, types, pattern matching, enums, packs, macros and namespaces, with one bakery program that grows chapter by chapter. Styled like a printed book in crust orange, chocolate and cream, with code examples that open in the Pie playground. Also known as a language guide, tutorial or handbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Palette from pielang.org (site.css): crust, pan, chocolate. */
+:root{--blob:#FFC67E;--sketch:#28150B;--crust:#FFBA57;--pan:#BF6024;--pan-ink:#9C4A16;--choc:#28150B;--berry:#3446B8;--plate:#F3F5F7;--card:#FFFFFF;--ink:#28150B;--ink-soft:#5C4436;--line:#28150B;--hair:#D9DEE3;--code-bg:#FFFFFF;--code-ink:#28150B;--out-bg:#28150B;--out-ink:#F7EBDD;--band:#FFBA57;--band-ink:#28150B;--band-line:#28150B;--band-btn-bg:#28150B;--band-btn-ink:#FFBA57;--band-btn-shadow:#BF6024;--band-btn2-bg:#FFF6E6;--accent:#FFBA57;--accent-hover:#FFA733;--accent-ink:#28150B;--soft:#FFE2B3;--soft-ink:#28150B;--outline:#28150B;--console-accent:#FFBA57;--error-ink:#B3261E;--footer-bg:#28150B;--footer-ink:#F7EBDD;--footer-accent:#FFBA57;--tok-comment:#7A6A60;--tok-string:#2F7A3E;--tok-number:#8A3FA8;--tok-keyword:#B5541C;--tok-constant:#8A3FA8;--tok-type:#3446B8;--tok-builtin:#7A5A00;--tok-op:#C0294A;--tok-fn:#1D5E86;--tok-member:#5C4436;--tok-punct:#6E5A4E;--tok-syntax-bg:rgba(255,186,87,.28);--tok-interp-bg:rgba(52,70,184,.08);--focus:#3446B8;--display:"Lilita One","Trebuchet MS",sans-serif;--body:Nunito,"Segoe UI",Verdana,sans-serif;--mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--blob:#8A5A2E;--sketch:#F3E6D8;--crust:#E9A44C;--pan:#C86A2E;--pan-ink:#F0AA6A;--choc:#1B130E;--berry:#AFB9FF;--plate:#2B211B;--card:#362A22;--ink:#F3E6D8;--ink-soft:#C8B3A1;--line:#6E5848;--hair:#45362C;--code-bg:#281F19;--code-ink:#F3E6D8;--out-bg:#231B16;--out-ink:#F3E6D8;--band:#67422A;--band-ink:#FFE2BC;--band-line:#160F0B;--band-btn-bg:#E9A44C;--band-btn-ink:#24170F;--band-btn-shadow:#160F0B;--band-btn2-bg:#3A2B22;--accent:#E9A44C;--accent-hover:#F2B464;--accent-ink:#24170F;--soft:#4A382C;--soft-ink:#F3E6D8;--outline:#160F0B;--console-accent:#E9A44C;--error-ink:#FF9C94;--footer-bg:#231B16;--footer-ink:#F3E6D8;--footer-accent:#E9A44C;--tok-comment:#A39080;--tok-string:#A7D9A0;--tok-number:#E2B0F2;--tok-keyword:#F0AA6A;--tok-constant:#E2B0F2;--tok-type:#AFB9FF;--tok-builtin:#E9C978;--tok-op:#FF96A8;--tok-fn:#8DCBEF;--tok-member:#D8C2B0;--tok-punct:#B39C8B;--tok-syntax-bg:rgba(233,164,76,.16);--tok-interp-bg:rgba(175,185,255,.10);--focus:#E9A44C;color-scheme:dark}}
+:root[data-theme=dark]{--blob:#8A5A2E;--sketch:#F3E6D8;--crust:#E9A44C;--pan:#C86A2E;--pan-ink:#F0AA6A;--choc:#1B130E;--berry:#AFB9FF;--plate:#2B211B;--card:#362A22;--ink:#F3E6D8;--ink-soft:#C8B3A1;--line:#6E5848;--hair:#45362C;--code-bg:#281F19;--code-ink:#F3E6D8;--out-bg:#231B16;--out-ink:#F3E6D8;--band:#67422A;--band-ink:#FFE2BC;--band-line:#160F0B;--band-btn-bg:#E9A44C;--band-btn-ink:#24170F;--band-btn-shadow:#160F0B;--band-btn2-bg:#3A2B22;--accent:#E9A44C;--accent-hover:#F2B464;--accent-ink:#24170F;--soft:#4A382C;--soft-ink:#F3E6D8;--outline:#160F0B;--console-accent:#E9A44C;--error-ink:#FF9C94;--footer-bg:#231B16;--footer-ink:#F3E6D8;--footer-accent:#E9A44C;--tok-comment:#A39080;--tok-string:#A7D9A0;--tok-number:#E2B0F2;--tok-keyword:#F0AA6A;--tok-constant:#E2B0F2;--tok-type:#AFB9FF;--tok-builtin:#E9C978;--tok-op:#FF96A8;--tok-fn:#8DCBEF;--tok-member:#D8C2B0;--tok-punct:#B39C8B;--tok-syntax-bg:rgba(233,164,76,.16);--tok-interp-bg:rgba(175,185,255,.10);--focus:#E9A44C;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--plate);color:var(--ink);font:400 17px/1.65 var(--body);overflow-x:clip}
+a{color:var(--berry);text-underline-offset:3px;text-decoration-thickness:1.5px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+code,pre{font-family:var(--mono);font-variant-ligatures:none}
+:not(pre)>code{font-size:.88em;background:var(--tok-syntax-bg);padding:.08em .35em;border-radius:5px;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:50;height:64px;background:var(--band);color:var(--band-ink);border-bottom:3px solid var(--band-line);display:flex;align-items:center;gap:12px;padding:0 max(2vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--band-ink);text-decoration:none;font:400 24px/1 var(--display);flex:none}
+.brand img{width:46px;height:auto}
+.top .scroll{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.top .scroll a{flex:none;color:var(--band-ink);text-decoration:none;font-weight:800;font-size:15px;padding:6px 11px;border-radius:10px;border:2px solid transparent}
+.top .scroll a:hover{border-color:var(--band-ink)}
+.top .scroll a[aria-current=page]{background:var(--band-ink);color:var(--band)}
+.tb{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:2px solid var(--band-ink);border-radius:10px;background:transparent;color:var(--band-ink);font:800 14px/1 var(--body);cursor:pointer}
+.tb:hover{background:color-mix(in srgb,var(--band-ink) 12%,transparent)}
+.tb svg{width:18px;height:18px}
+@media(max-width:700px){.tb span{display:none}.tb{padding:0 9px}}
+@media(max-width:900px){.top{position:static}}
+@media(max-width:560px){.brand span{display:none}}
+</style>
+<header class="top">
+<a class="brand" href="#home"><img class="lg-l" src="logo-light.png" alt="" width="46" height="42"><img class="lg-d" src="logo.png" alt="" width="46" height="42"><span>The Book of Pie</span></a>
+<nav class="scroll" aria-label="Chapters">{{NAV}}</nav>
+<button class="tb" id="theme" type="button" aria-label="Colour theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg><span id="themeLabel">Auto</span></button>
+<button class="tb" id="print" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><path d="M6 14h12v7H6z"/></svg><span>Print / PDF</span></button>
+</header>
+
+
+<style>
+.cover{background:var(--band);color:var(--band-ink);border-bottom:3px solid var(--band-line)}
+.cover .in{max-width:1180px;margin:0 auto;padding:clamp(40px,7vw,96px) max(4vw,16px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
+.kicker{font:800 clamp(19px,2.1vw,22px)/1.3 var(--body);margin:22px 0 30px}
+.cover h1{font:400 clamp(64px,10.5vw,148px)/.88 var(--display);margin:0;letter-spacing:-1px}
+.actions{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;font:800 17px/1 var(--body);padding:13px 20px;border-radius:12px;border:2.5px solid var(--band-line);background:var(--band-btn2-bg);color:var(--ink);box-shadow:4px 4px 0 var(--outline);text-decoration:none}
+.btn.pri{background:var(--band-btn-bg);color:var(--band-btn-ink);box-shadow:4px 4px 0 var(--band-btn-shadow)}
+.btn:hover{transform:translate(-1px,-1px)}
+.cover{position:relative;overflow:hidden}
+.cover .art{position:relative;display:grid;place-items:center;aspect-ratio:1/0.92}
+.cover .art img{position:relative;width:88%;height:auto}
+.lg-d{display:none!important}.lg-l{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lg-l{display:none!important}:root:not([data-theme=light]) .lg-d{display:block!important}}
+:root[data-theme=dark] .lg-l{display:none!important}:root[data-theme=dark] .lg-d{display:block!important}
+.cover>.sk{position:absolute;width:150px;height:135px;pointer-events:none}
+.cover>.d1{left:-40px;bottom:-34px}.cover>.d2{right:6%;top:18px;width:90px;height:80px}.cover>.d3{left:44%;bottom:-48px;width:120px;height:108px}
+.printnote{margin:22px 0 0;font-size:15px;font-weight:700;opacity:.85}
+@media(max-width:820px){.cover .in{grid-template-columns:1fr}.cover .art{max-width:340px;rotate:0deg}}
+</style>
+<div class="page" id="home">
+<section class="bookcover" aria-hidden="true">
+{{WALL}}
+<div class="bk-label"></div>
+<p class="bk-k">A guide to the Pie programming language</p>
+<h1 class="bk-t">The Book<br>of Pie</h1>
+{{BIGPIE}}
+</section>
+<section class="cover">
+{{DECO}}
+<div class="in">
+<div>
+<h1>The Book of Pie</h1>
+<p class="kicker">A guide to the Pie programming language</p>
+<div class="actions">
+<a class="btn pri" href="#first-bite">Start reading</a>
+<a class="btn" href="https://pielang.org/playground.html" target="_blank" rel="noopener">Open the playground</a>
+</div>
+<p class="printnote">Chapters end with puzzles, and the answers are at the back. Press <strong>Print / PDF</strong> to get the whole book on paper.</p>
+</div>
+<div class="art"><img class="lg-l" src="logo-light.png" alt="The Pie Programming Language logo" width="520" height="476"><img class="lg-d" src="logo.png" alt="The Pie Programming Language logo" width="520" height="476"></div>
+</div>
+</section>
+
+<style>
+.sheet{max-width:880px;margin:clamp(24px,4vw,48px) auto;background:var(--card);border:3px solid var(--outline);border-radius:18px;box-shadow:7px 7px 0 var(--outline);padding:clamp(24px,5vw,64px) clamp(18px,5.5vw,72px)}
+@media(max-width:940px){.sheet{margin-left:12px;margin-right:12px}}
+.contents h2{font:400 clamp(40px,6vw,56px)/1 var(--display);margin:0 0 6px}
+.contents .sub{color:var(--ink-soft);margin:0 0 26px}
+.contents ol{list-style:none;margin:0;padding:0}
+.contents li a{display:flex;gap:16px;align-items:baseline;padding:12px 6px;border-top:2px dashed var(--hair);color:var(--ink);text-decoration:none}
+.contents li:first-child a{border-top:0}
+.contents li a:hover{background:var(--tok-syntax-bg);border-radius:10px}
+.sk{position:relative;display:inline-grid;place-items:center;flex:none}
+.sk svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sk .f{fill:var(--blob)}
+.sk .o{fill:none;stroke:var(--sketch);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.sk b{position:relative;font:400 22px/1 var(--display);color:var(--choc)}
+.contents li a{align-items:center}
+.contents .no{width:62px;height:56px}
+.contents li:nth-child(3n+2) .no .f{fill:var(--crust)}
+.contents .tt strong{font:400 23px/1.15 var(--display);display:block}
+.contents .tt small{display:block;color:var(--ink-soft);font-size:15px;line-height:1.4;margin-top:2px}
+</style>
+<section class="sheet contents" id="contents">
+<h2>Contents</h2>
+<p class="sub">Read it front to back, or jump to what you need. Most chapters end with the next step of the bakery program, and a few puzzles.</p>
+<ol>{{TOC}}</ol>
+</section>
+</div>
+
+<style>
+.page[hidden]{display:none}
+.bookcover{display:none}
+.opener{position:relative;margin:0 0 34px;padding-bottom:22px;border-bottom:3px solid var(--line)}
+.sk.big{float:right;width:150px;height:132px;margin:-14px -14px 8px 16px}
+.sk.big b{font-size:58px}
+.ch:nth-of-type(2n) .sk.big .f{fill:var(--crust)}
+@media(max-width:600px){.sk.big{width:96px;height:86px;margin:-6px -6px 6px 10px}.sk.big b{font-size:38px}}
+.cno{display:inline-block;margin:0 0 10px;padding:4px 14px;border:2.5px solid var(--outline);border-radius:999px;background:var(--accent);color:var(--accent-ink);font:800 14px/1.3 var(--body)}
+.ch h2{font:400 clamp(46px,7vw,76px)/.98 var(--display);margin:0 0 20px;color:var(--ink)}
+.mini{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px}
+.mini span{width:100%;font-weight:800;color:var(--pan-ink)}
+.mini a{color:var(--ink-soft);text-decoration:none;font-weight:700}
+.mini a:hover{color:var(--berry);text-decoration:underline}
+.ch>p:first-of-type::first-letter{font:400 3.3em/.8 var(--display);float:left;margin:.08em .1em 0 0;color:var(--pan)}
+.ch .code,.ch .output,.ch .tw,.ch blockquote,.ch h3,.ch ul{clear:both}
+.ch h3{font:800 25px/1.25 var(--body);margin:46px 0 10px;color:var(--pan-ink)}
+.ch h3[id^=the-bakery],.ch h3#meet-the-bakery{font:400 30px/1.1 var(--display);padding-top:26px;border-top:3px dashed var(--hair)}
+.ch p,.ch li{max-width:68ch}
+.ch ul{padding-left:1.3em}
+.pzt{font:400 34px/1.1 var(--display)!important;padding-top:28px;border-top:3px dashed var(--hair)}
+.puzzle{clear:both;margin:22px 0 28px;padding:18px clamp(14px,3vw,26px) 8px;border:2.5px solid var(--outline);border-radius:18px;background:var(--plate);box-shadow:5px 5px 0 var(--outline)}
+.pzh{display:flex;align-items:center;gap:14px;margin:0 0 6px}
+.pzh .sk{width:76px;height:66px}
+.pzh .sk b{font-size:20px}
+.puzzle:nth-of-type(2n) .pzh .sk .f{fill:var(--crust)}
+.pzh h4{margin:0;font:400 24px/1.15 var(--display);color:var(--ink)}
+.solink{font-weight:800;margin:4px 0 10px}
+.sol{background:var(--card)}
+.pn{clear:both;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:48px;padding-top:26px;border-top:3px solid var(--line)}
+.pn a{display:flex;flex-direction:column;gap:2px;padding:14px 18px;border:2.5px solid var(--outline);border-radius:14px;background:var(--plate);color:var(--ink);text-decoration:none;box-shadow:4px 4px 0 var(--outline)}
+.pn a:hover{background:var(--soft)}
+.pn .next{text-align:right;background:var(--accent);color:var(--accent-ink)}
+.pn .next:hover{background:var(--accent-hover)}
+.pn small{font-weight:800;font-size:13px;opacity:.8}
+.pn span{font:400 22px/1.15 var(--display)}
+blockquote{margin:24px 0;padding:14px 18px;background:var(--card);border:2px solid var(--line);border-left:8px solid var(--accent);border-radius:10px}
+blockquote p{margin:.3em 0}
+.tw{overflow-x:auto;margin:20px 0;border:2px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:9px 14px;border-bottom:1.5px solid var(--hair);vertical-align:top}
+th{background:var(--soft);color:var(--soft-ink);font-weight:800}
+tr:last-child td{border-bottom:0}
+td code{white-space:nowrap}
+@media(max-width:600px){table{font-size:14px}td code{white-space:normal}}
+</style>
+
+<style>
+.code{margin:20px 0;border:2.5px solid var(--line);border-radius:14px;background:var(--code-bg);overflow:hidden}
+.code:has(+.output){border-radius:14px 14px 0 0;border-bottom:2px dashed var(--line)}
+.bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:7px 8px 7px 14px;border-bottom:2px solid var(--hair);font-size:13.5px;font-weight:700;color:var(--ink-soft);min-height:46px}
+.sp{flex:1}
+.tag{display:inline-flex;align-items:center}
+.tag+.tag::before{content:"·";margin-right:8px;color:var(--hair)}
+.tag.bake{color:var(--pan-ink);font-weight:800}
+.tag.err{color:var(--error-ink)}
+.cp,.run{display:inline-flex;align-items:center;gap:6px;font:800 14px/1 var(--body);padding:8px 12px;min-height:34px;border-radius:9px;border:2px solid var(--outline);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none}
+.cp:hover{background:var(--soft);color:var(--soft-ink)}
+.run{background:var(--accent);color:var(--accent-ink)}
+.run:hover{background:var(--accent-hover)}
+.run svg{width:14px;height:14px}
+.code pre{margin:0;padding:16px 18px;overflow-x:auto;color:var(--code-ink);font-size:14.5px;line-height:1.6;tab-size:4}
+.code pre code{font-size:inherit;background:none;padding:0}
+.output{margin:16px 0 24px;background:var(--out-bg);color:var(--out-ink);border:2.5px solid var(--line);border-radius:14px;padding-top:4px}
+.code+.output{margin-top:-20px;border-top:0;border-radius:0 0 14px 14px}
+.output .olab{font:800 12.5px/1 var(--body);color:var(--console-accent);padding:8px 18px 0}
+.output pre{margin:0;padding:6px 18px 14px;overflow-x:auto;font-size:14.5px;line-height:1.6}
+.c{color:var(--tok-comment);font-style:italic}.s{color:var(--tok-string)}.i{color:var(--tok-string);font-weight:600}.ip{background:var(--tok-interp-bg);border-radius:3px}
+.n{color:var(--tok-number)}.k,.f{color:var(--tok-keyword);font-weight:600}.v{color:var(--tok-constant)}.t{color:var(--tok-type)}
+.b{color:var(--tok-builtin)}.o{color:var(--tok-op);font-weight:600}.fn{color:var(--tok-fn)}.m{color:var(--tok-member)}.p{color:var(--tok-punct)}
+.y{background:var(--tok-syntax-bg);border-radius:4px}.y b{color:var(--tok-keyword)}
+</style>
+
+{{BODY}}
+
+<style>
+.foot{margin-top:48px;border-top:3px solid var(--outline);background:var(--footer-bg);color:var(--footer-ink);text-align:center;padding:40px 16px}
+.foot p{margin:8px 0 0;font-weight:700}
+.foot a{color:var(--footer-accent)}
+</style>
+<footer class="foot">
+<p>The Book of Pie · <a href="https://pielang.org" target="_blank" rel="noopener">pielang.org</a></p>
+</footer>
+
+<style>
+@page{size:A4;margin:18mm 17mm 20mm;@bottom-center{content:counter(page);font:700 9pt Nunito,sans-serif;color:#5C4436}}
+@page:first{margin:0;@bottom-center{content:none}}
+@media print{
+:root,:root[data-theme=dark]{--plate:#fff;--card:#fff;--ink:#28150B;--ink-soft:#5C4436;--line:#28150B;--hair:#D9DEE3;--code-bg:#fff;--code-ink:#28150B;--out-bg:#FFF6E6;--out-ink:#28150B;--band:#FFBA57;--band-ink:#28150B;--accent:#FFBA57;--accent-ink:#28150B;--soft:#FFE2B3;--soft-ink:#28150B;--pan:#BF6024;--pan-ink:#9C4A16;--berry:#28150B;--outline:#28150B;--console-accent:#9C4A16;--error-ink:#B3261E;--tok-comment:#7A6A60;--tok-string:#2F7A3E;--tok-number:#8A3FA8;--tok-keyword:#B5541C;--tok-constant:#8A3FA8;--tok-type:#3446B8;--tok-builtin:#7A5A00;--tok-op:#C0294A;--tok-fn:#1D5E86;--tok-member:#5C4436;--tok-punct:#6E5A4E;--tok-syntax-bg:rgba(255,186,87,.28);--tok-interp-bg:rgba(52,70,184,.08);color-scheme:light}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-size:10.5pt;line-height:1.5;background:#fff}
+.top,.actions,.printnote,.cp,.run,.foot,.pn,.solink{display:none!important}
+.page[hidden],.page{display:block!important}
+:root,:root[data-theme=dark]{--blob:#FFC67E;--sketch:#28150B;--crust:#FFBA57;--band-btn2-bg:#FFF6E6;--choc:#28150B}
+.puzzle{box-shadow:none;break-inside:avoid;background:#fff}
+.sk.big{margin:0 0 8px 16px}
+.cover>.sk{display:none}
+.lg-l{display:block!important}.lg-d{display:none!important}
+.cover{display:none!important}
+.bookcover{display:block;position:relative;width:210mm;height:297mm;overflow:hidden;contain:paint;background:#FFBA57;color:#28150B;break-after:page;margin:0}
+.bookcover .pie{position:absolute}
+.bookcover .wall{position:absolute;inset:0;width:100%;height:100%}
+.bk-label{position:absolute;left:112px;top:250px;width:570px;height:640px;background:#FFF6E6;border:5px solid #28150B;border-radius:40px;box-shadow:12px 12px 0 #28150B}
+.bk-k,.bk-t{position:absolute;left:112px;width:570px;margin:0;text-align:center}
+.bk-k{top:300px;font:800 17px Nunito,sans-serif}
+.bk-t{top:340px;font:400 104px/.9 "Lilita One",sans-serif;letter-spacing:-1px}
+.sheet.contents{break-before:auto}
+.sheet{max-width:none;margin:0;border:0;border-radius:0;box-shadow:none;padding:0;break-before:page}
+.contents li a{padding:7px 4px}
+.ch h2{font-size:40pt}
+.ch h3{font-size:14pt;margin-top:22pt;break-after:avoid}
+.ch h3[id^=the-bakery],.ch h3#meet-the-bakery{font-size:17pt}
+.code,.output,.tw,blockquote{break-inside:avoid}
+.output{break-before:avoid}
+.code pre,.output pre{white-space:pre-wrap;overflow:visible;font-size:8.6pt;line-height:1.45}
+.bar{min-height:0;padding:4px 10px;font-size:8pt}
+.bar:not(:has(.tag)){display:none}
+a{color:inherit;text-decoration:none}
+p,li{orphans:3;widows:3}
+}
+</style>
+
+<script>
+{
+  const pages = [...document.querySelectorAll('.page')];
+  const links = [...document.querySelectorAll('.top .scroll a')];
+  const show = () => {
+    const id = decodeURIComponent(location.hash.slice(1)) || 'home';
+    const t = document.getElementById(id) || document.getElementById('home');
+    const p = t.closest('.page') || document.getElementById('home');
+    pages.forEach(x => x.hidden = x !== p);
+    links.forEach(a => a.dataset.p === p.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    const cur = links.find(a => a.dataset.p === p.id);
+    if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'center' });
+    if (t === p) window.scrollTo(0, 0); else t.scrollIntoView();
+  };
+  window.addEventListener('hashchange', show);
+  show();
+
+  const sys = () => window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  let mode = null;
+  try { mode = localStorage.getItem('bop-theme'); } catch {}
+  if (mode !== 'light' && mode !== 'dark') mode = sys();
+  const apply = () => {
+    document.documentElement.dataset.theme = mode;
+    document.getElementById('themeLabel').textContent = mode === 'dark' ? 'Dark' : 'Light';
+    document.getElementById('theme').title = 'Switch to ' + (mode === 'dark' ? 'light' : 'dark') + ' theme';
+  };
+  apply();
+  document.getElementById('theme').addEventListener('click', () => {
+    mode = mode === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('bop-theme', mode); } catch {}
+    apply();
+  });
+
+  document.getElementById('print').addEventListener('click', () => window.print());
+
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('.cp');
+    if (!b) return;
+    const code = b.closest('.code').querySelector('pre').innerText;
+    try { await navigator.clipboard.writeText(code); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Select it'; }
+    setTimeout(() => b.textContent = 'Copy', 1400);
+  });
+}
+</script>
+</body>
+</html>
