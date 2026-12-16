@@ -1,0 +1,19 @@
+# The Book of Pie
+
+A guide to the Pie programming language. Read it at the site this repo publishes,
+or print The-Book-of-Pie.pdf.
+
+
+## Editing
+src/01.md, 02.md, 03.md   The chapters (Markdown, with ```pie fences).
+src/puzzles.md            Puzzles and their solutions, grouped by chapter.
+template.html             Page layout, styles and scripts.
+build.py                  Rebuilds index.html:  python3 build.py  (needs the "markdown" package)
+pdf.py                    Rebuilds the PDF with headless Chrome (Playwright).
+                          Change the font paths at the top to your own copies of
+                          Lilita One, Nunito and JetBrains Mono, or print the site
+                          from a browser instead.
+
+Code fences:  ```pie run   (Run button)   ```pie run+   (runs with the starter kit)
+              ```pie error / error+   (stops with an error)   bakery=N   (Bakery tag)
+              ```output   (the output box under the code above it)
