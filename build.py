@@ -98,6 +98,7 @@ def fence(m):
             full = (PRELUDE if starter else "") + body + "\n"
             btns += f'<a class="run" href="{PLAY}{b64(full)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Run</a>'
         cls = "code err" if run and run.startswith("error") else "code"
+        if body.count("\n") > 20: cls += " long"
         blocks.append(f'<figure class="{cls}"><div class="bar">{tags}<span class="sp"></span>{btns}</div><pre><code>{hl(body)}</code></pre></figure>')
     return f"\n\nPHBLOCK{n}END\n\n"
 
@@ -145,8 +146,9 @@ def inline(t): return markdown.markdown(t).removeprefix("<p>").removesuffix("</p
 def md(t):
     h = markdown.markdown(t, extensions=["tables"])
     h = re.sub(r"<p>PHBLOCK(\d+)END</p>", lambda mm: blocks[int(mm.group(1))], h)
-    h = h.replace("<table>", '<div class="tw"><table>').replace("</table>", "</table></div>")
+    h = re.sub(r"<table>(.*?)</table>", lambda mm: f'<div class="tw{" long" if mm.group(1).count("<tr>") > 6 else ""}"><table>{mm.group(1)}</table></div>', h, flags=re.S)
     h = re.sub(r"<code>(.*?)</code>", lambda mm: "<code>" + mm.group(1).replace("\\|", "|") + "</code>", h)
+    h = re.sub(r"<td><code>(.*?)</code>", lambda mm: "<td><code>" + mm.group(1).replace(" ", "&nbsp;").replace(",&nbsp;", ", ") + "</code>", h)
     return re.sub(r'<a href="(https?:[^"]+)">', r'<a href="\1" target="_blank" rel="noopener">', h)
 
 chapters = []

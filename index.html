@@ -163,6 +163,8 @@ th,td{text-align:left;padding:9px 14px;border-bottom:1.5px solid var(--hair);ver
 th{background:var(--soft);color:var(--soft-ink);font-weight:800}
 tr:last-child td{border-bottom:0}
 td code{white-space:nowrap}
+td:first-child code{white-space:normal;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+td:last-child:not(:first-child){min-width:13em}
 @media(max-width:600px){table{font-size:14px}td code{white-space:normal}}
 </style>
 
@@ -257,7 +259,7 @@ or build it from source (see <a href="#installing">Installing</a>). Then run a f
 
 <p>Until then, most examples use a small <strong>starter kit</strong>, so they can focus on one
 idea at a time:</p>
-<figure class="code"><div class="bar"><span class="sp"></span><button class="cp" type="button">Copy</button></div><pre><code><span class="c">.: The starter kit. Pie has no operators built in, so we make our own.</span>
+<figure class="code long"><div class="bar"><span class="sp"></span><button class="cp" type="button">Copy</button></div><pre><code><span class="c">.: The starter kit. Pie has no operators built in, so we make our own.</span>
 <span class="m">print</span> = <span class="b">__builtin_print</span>;
 
 <span class="f">infix</span> <span class="o">+</span> = (a, b) <span class="p">=&gt;</span> <span class="b">__builtin_add</span>(a, b);
@@ -795,7 +797,7 @@ cherry true</pre></div>
 <div class="output"><div class="olab">Output</div><pre>apple large false
 cherry small true</pre></div>
 <p>Here's every combination:</p>
-<div class="tw"><table>
+<div class="tw long"><table>
 <thead>
 <tr>
 <th>You write</th>
@@ -818,31 +820,31 @@ cherry small true</pre></div>
 <td></td>
 </tr>
 <tr>
-<td><code>(; a, b)</code></td>
+<td><code>(;&nbsp;a, b)</code></td>
 <td></td>
 <td></td>
 <td><code>a</code>, <code>b</code></td>
 </tr>
 <tr>
-<td><code>(a; b)</code></td>
+<td><code>(a;&nbsp;b)</code></td>
 <td><code>a</code></td>
 <td></td>
 <td><code>b</code></td>
 </tr>
 <tr>
-<td><code>(a; b;)</code></td>
+<td><code>(a;&nbsp;b;)</code></td>
 <td><code>a</code></td>
 <td><code>b</code></td>
 <td></td>
 </tr>
 <tr>
-<td><code>(; a; b)</code></td>
+<td><code>(;&nbsp;a;&nbsp;b)</code></td>
 <td></td>
 <td><code>a</code></td>
 <td><code>b</code></td>
 </tr>
 <tr>
-<td><code>(a; b; c)</code></td>
+<td><code>(a;&nbsp;b;&nbsp;c)</code></td>
 <td><code>a</code></td>
 <td><code>b</code></td>
 <td><code>c</code></td>
@@ -972,27 +974,27 @@ a <code>:</code>:</p>
 <tbody>
 <tr>
 <td><code>prefix</code></td>
-<td><code>- x</code></td>
+<td><code>-&nbsp;x</code></td>
 <td>1 argument</td>
 </tr>
 <tr>
 <td><code>infix</code></td>
-<td><code>a + b</code></td>
+<td><code>a&nbsp;+&nbsp;b</code></td>
 <td>2 arguments</td>
 </tr>
 <tr>
 <td><code>suffix</code></td>
-<td><code>n squared</code></td>
+<td><code>n&nbsp;squared</code></td>
 <td>1 argument</td>
 </tr>
 <tr>
 <td><code>exfix</code></td>
-<td><code>| x |</code></td>
+<td><code>|&nbsp;x&nbsp;|</code></td>
 <td>1 argument</td>
 </tr>
 <tr>
 <td><code>mixfix</code></td>
-<td><code>clamp x between a and b</code></td>
+<td><code>clamp&nbsp;x&nbsp;between&nbsp;a&nbsp;and&nbsp;b</code></td>
 <td>one per <code>:</code></td>
 </tr>
 </tbody>
@@ -1017,7 +1019,7 @@ in <code>infix(plus +) ...</code>.</p>
   keywords.</li>
 </ul>
 <p>Here are the built-in levels, from lowest to highest:</p>
-<div class="tw"><table>
+<div class="tw long"><table>
 <thead>
 <tr>
 <th>Level</th>
@@ -1669,7 +1671,7 @@ turn in the constructor's argument order, they unpack, and they can be assigned.
 
 <p>Pies and orders become objects. A pie looks up its own price, and an order
 knows its total. The cascade reads just like a customer at the counter.</p>
-<figure class="code"><div class="bar"><span class="tag bake">Bakery, step 7</span><span class="tag kit">Starter kit</span><span class="sp"></span><button class="cp" type="button">Copy</button><a class="run" href="https://pielang.org/playground.html#code=LjogVGhlIHN0YXJ0ZXIga2l0LiBQaWUgaGFzIG5vIG9wZXJhdG9ycyBidWlsdCBpbiwgc28gd2UgbWFrZSBvdXIgb3duLgpwcmludCA9IF9fYnVpbHRpbl9wcmludDsKCmluZml4ICsgPSAoYSwgYikgPT4gX19idWlsdGluX2FkZChhLCBiKTsKaW5maXggKyA9IChhOiBTdHJpbmcsIGI6IFN0cmluZykgPT4gX19idWlsdGluX2NvbmNhdChhLCBiKTsKaW5maXggLSA9IChhLCBiKSA9PiBfX2J1aWx0aW5fc3ViKGEsIGIpOwppbmZpeCAqID0gKGEsIGIpID0%2BIF9fYnVpbHRpbl9tdWwoYSwgYik7CmluZml4IC8gPSAoYSwgYikgPT4gX19idWlsdGluX2RpdihhLCBiKTsKaW5maXggJSA9IChhLCBiKSA9PiBfX2J1aWx0aW5fbW9kKGEsIGIpOwpwcmVmaXggLSA9ICh4KSA9PiBfX2J1aWx0aW5fbmVnKHgpOwoKaW5maXggPT0gPSAoYSwgYikgPT4gX19idWlsdGluX2VxKGEsIGIpOwppbmZpeCAhPSA9IChhLCBiKSA9PiBfX2J1aWx0aW5fbm90KF9fYnVpbHRpbl9lcShhLCBiKSk7CmluZml4IDwgID0gKGEsIGIpID0%2BIF9fYnVpbHRpbl9sdChhLCBiKTsKaW5maXggPD0gPSAoYSwgYikgPT4gX19idWlsdGluX2xlcShhLCBiKTsKaW5maXggPiAgPSAoYSwgYikgPT4gX19idWlsdGluX2d0KGEsIGIpOwppbmZpeCA%2BPSA9IChhLCBiKSA9PiBfX2J1aWx0aW5fZ2VxKGEsIGIpOwoKaW5maXgoJiYpIGFuZCA9IChhLCBiKSA9PiBfX2J1aWx0aW5fYW5kKGEsIGIpOwppbmZpeCh8fCkgb3IgID0gKGEsIGIpID0%2BIF9fYnVpbHRpbl9vcihhLCBiKTsKcHJlZml4KCEpIG5vdCA9ICh4KSA9PiBfX2J1aWx0aW5fbm90KHgpOwoKbWl4Zml4KExPVyArKSBpZiA6IHRoZW4gOiBlbHNlIDogPQogICAgKGNvbmQsIGB5ZXNgLCBgbm9gKSA9PiBfX2J1aWx0aW5fZXZhbChfX2J1aWx0aW5fY29uZGl0aW9uYWwoY29uZCwgeWVzLCBubykpOwoKcHJpY2VzID0geyJhcHBsZSI6IDEyLCAiY2hlcnJ5IjogMTQsICJwZWNhbiI6IDE2fTsKcHJpY2VPZiA9IChmbGF2b3I6IFN0cmluZyk6IEludCA9PiBfX2J1aWx0aW5fZ2V0KHByaWNlcywgZmxhdm9yKTsKClBpZSA9IGNsYXNzIHsKICAgIGZsYXZvcjogU3RyaW5nID0gImFwcGxlIjsKICAgIHByaWNlOiBJbnQgPSBwcmljZU9mKGZsYXZvcik7Cn07CgpPcmRlciA9IGNsYXNzIHsKICAgIGN1c3RvbWVyOiBTdHJpbmcgPSAiIjsKICAgIHBpZXMgPSB7fTsKCiAgICBhZGQgPSAoZmxhdm9yKSA9PiBfX2J1aWx0aW5fcHVzaChwaWVzLCBQaWUoZmxhdm9yKSk7CiAgICB0b3RhbCA9ICgpID0%2BIHsKICAgICAgICBvd2VkID0gMDsKICAgICAgICBsb29wIHBpZSA6IHBpZXMgewogICAgICAgICAgICBvd2VkID0gb3dlZCArIHBpZS5wcmljZTsKICAgICAgICB9OwogICAgICAgIG93ZWQ7CiAgICB9OwogICAgdG9TdHJpbmcgPSAoKSA9PiAie2N1c3RvbWVyfToge19fYnVpbHRpbl9sZW4ocGllcyl9IHBpZXMsIHt0b3RhbCgpfSBjb2lucyI7Cn07CgpvcmRlciA9IE9yZGVyKCJBbGkiKS4uYWRkKCJhcHBsZSIpLi5hZGQoInBlY2FuIikuLmFkZCgiYXBwbGUiKTsKcHJpbnQob3JkZXIpOwo%3D" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Run</a></div><pre><code>prices = {<span class="s">"apple"</span>: <span class="n">12</span>, <span class="s">"cherry"</span>: <span class="n">14</span>, <span class="s">"pecan"</span>: <span class="n">16</span>};
+<figure class="code long"><div class="bar"><span class="tag bake">Bakery, step 7</span><span class="tag kit">Starter kit</span><span class="sp"></span><button class="cp" type="button">Copy</button><a class="run" href="https://pielang.org/playground.html#code=LjogVGhlIHN0YXJ0ZXIga2l0LiBQaWUgaGFzIG5vIG9wZXJhdG9ycyBidWlsdCBpbiwgc28gd2UgbWFrZSBvdXIgb3duLgpwcmludCA9IF9fYnVpbHRpbl9wcmludDsKCmluZml4ICsgPSAoYSwgYikgPT4gX19idWlsdGluX2FkZChhLCBiKTsKaW5maXggKyA9IChhOiBTdHJpbmcsIGI6IFN0cmluZykgPT4gX19idWlsdGluX2NvbmNhdChhLCBiKTsKaW5maXggLSA9IChhLCBiKSA9PiBfX2J1aWx0aW5fc3ViKGEsIGIpOwppbmZpeCAqID0gKGEsIGIpID0%2BIF9fYnVpbHRpbl9tdWwoYSwgYik7CmluZml4IC8gPSAoYSwgYikgPT4gX19idWlsdGluX2RpdihhLCBiKTsKaW5maXggJSA9IChhLCBiKSA9PiBfX2J1aWx0aW5fbW9kKGEsIGIpOwpwcmVmaXggLSA9ICh4KSA9PiBfX2J1aWx0aW5fbmVnKHgpOwoKaW5maXggPT0gPSAoYSwgYikgPT4gX19idWlsdGluX2VxKGEsIGIpOwppbmZpeCAhPSA9IChhLCBiKSA9PiBfX2J1aWx0aW5fbm90KF9fYnVpbHRpbl9lcShhLCBiKSk7CmluZml4IDwgID0gKGEsIGIpID0%2BIF9fYnVpbHRpbl9sdChhLCBiKTsKaW5maXggPD0gPSAoYSwgYikgPT4gX19idWlsdGluX2xlcShhLCBiKTsKaW5maXggPiAgPSAoYSwgYikgPT4gX19idWlsdGluX2d0KGEsIGIpOwppbmZpeCA%2BPSA9IChhLCBiKSA9PiBfX2J1aWx0aW5fZ2VxKGEsIGIpOwoKaW5maXgoJiYpIGFuZCA9IChhLCBiKSA9PiBfX2J1aWx0aW5fYW5kKGEsIGIpOwppbmZpeCh8fCkgb3IgID0gKGEsIGIpID0%2BIF9fYnVpbHRpbl9vcihhLCBiKTsKcHJlZml4KCEpIG5vdCA9ICh4KSA9PiBfX2J1aWx0aW5fbm90KHgpOwoKbWl4Zml4KExPVyArKSBpZiA6IHRoZW4gOiBlbHNlIDogPQogICAgKGNvbmQsIGB5ZXNgLCBgbm9gKSA9PiBfX2J1aWx0aW5fZXZhbChfX2J1aWx0aW5fY29uZGl0aW9uYWwoY29uZCwgeWVzLCBubykpOwoKcHJpY2VzID0geyJhcHBsZSI6IDEyLCAiY2hlcnJ5IjogMTQsICJwZWNhbiI6IDE2fTsKcHJpY2VPZiA9IChmbGF2b3I6IFN0cmluZyk6IEludCA9PiBfX2J1aWx0aW5fZ2V0KHByaWNlcywgZmxhdm9yKTsKClBpZSA9IGNsYXNzIHsKICAgIGZsYXZvcjogU3RyaW5nID0gImFwcGxlIjsKICAgIHByaWNlOiBJbnQgPSBwcmljZU9mKGZsYXZvcik7Cn07CgpPcmRlciA9IGNsYXNzIHsKICAgIGN1c3RvbWVyOiBTdHJpbmcgPSAiIjsKICAgIHBpZXMgPSB7fTsKCiAgICBhZGQgPSAoZmxhdm9yKSA9PiBfX2J1aWx0aW5fcHVzaChwaWVzLCBQaWUoZmxhdm9yKSk7CiAgICB0b3RhbCA9ICgpID0%2BIHsKICAgICAgICBvd2VkID0gMDsKICAgICAgICBsb29wIHBpZSA6IHBpZXMgewogICAgICAgICAgICBvd2VkID0gb3dlZCArIHBpZS5wcmljZTsKICAgICAgICB9OwogICAgICAgIG93ZWQ7CiAgICB9OwogICAgdG9TdHJpbmcgPSAoKSA9PiAie2N1c3RvbWVyfToge19fYnVpbHRpbl9sZW4ocGllcyl9IHBpZXMsIHt0b3RhbCgpfSBjb2lucyI7Cn07CgpvcmRlciA9IE9yZGVyKCJBbGkiKS4uYWRkKCJhcHBsZSIpLi5hZGQoInBlY2FuIikuLmFkZCgiYXBwbGUiKTsKcHJpbnQob3JkZXIpOwo%3D" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Run</a></div><pre><code>prices = {<span class="s">"apple"</span>: <span class="n">12</span>, <span class="s">"cherry"</span>: <span class="n">14</span>, <span class="s">"pecan"</span>: <span class="n">16</span>};
 priceOf = (flavor: <span class="t">String</span>): <span class="t">Int</span> <span class="p">=&gt;</span> <span class="b">__builtin_get</span>(prices, flavor);
 
 <span class="t">Pie</span> = <span class="k">class</span> {
@@ -1715,7 +1717,7 @@ b.<span class="m">tea</span> = <span class="n">5</span>;
 <h3 id="the-basic-types">The basic types</h3>
 
 <p>You've already met most of Pie's built-in types:</p>
-<div class="tw"><table>
+<div class="tw long"><table>
 <thead>
 <tr>
 <th>Type</th>
@@ -1768,7 +1770,7 @@ and which gets its own chapter, <a href="#syntax">Syntax and macros</a>.</p>
 <td>A list of <code>T</code></td>
 </tr>
 <tr>
-<td><code>{K: V}</code></td>
+<td><code>{K:&nbsp;V}</code></td>
 <td>A map from <code>K</code> to <code>V</code></td>
 </tr>
 <tr>
@@ -2606,20 +2608,20 @@ empty packs:</p>
 </thead>
 <tbody>
 <tr>
-<td><code>(pack + ...)</code></td>
-<td><code>((a + b) + c)</code></td>
+<td><code>(pack&nbsp;+&nbsp;...)</code></td>
+<td><code>((a&nbsp;+&nbsp;b)&nbsp;+&nbsp;c)</code></td>
 </tr>
 <tr>
-<td><code>(... + pack)</code></td>
-<td><code>(a + (b + c))</code></td>
+<td><code>(...&nbsp;+&nbsp;pack)</code></td>
+<td><code>(a&nbsp;+&nbsp;(b&nbsp;+&nbsp;c))</code></td>
 </tr>
 <tr>
-<td><code>(init + pack + ...)</code></td>
-<td><code>(((init + a) + b) + c)</code></td>
+<td><code>(init&nbsp;+&nbsp;pack&nbsp;+&nbsp;...)</code></td>
+<td><code>(((init&nbsp;+&nbsp;a)&nbsp;+&nbsp;b)&nbsp;+&nbsp;c)</code></td>
 </tr>
 <tr>
-<td><code>(... + pack + init)</code></td>
-<td><code>(a + (b + (c + init)))</code></td>
+<td><code>(...&nbsp;+&nbsp;pack&nbsp;+&nbsp;init)</code></td>
+<td><code>(a&nbsp;+&nbsp;(b&nbsp;+&nbsp;(c&nbsp;+&nbsp;init)))</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -2640,20 +2642,20 @@ join strings:</p>
 </thead>
 <tbody>
 <tr>
-<td><code>(pack + ... + sep)</code></td>
-<td><code>((((a + sep) + b) + sep) + c)</code></td>
+<td><code>(pack&nbsp;+&nbsp;...&nbsp;+&nbsp;sep)</code></td>
+<td><code>((((a&nbsp;+&nbsp;sep)&nbsp;+&nbsp;b)&nbsp;+&nbsp;sep)&nbsp;+&nbsp;c)</code></td>
 </tr>
 <tr>
-<td><code>(sep + ... + pack)</code></td>
-<td><code>(a + (sep + (b + (sep + c))))</code></td>
+<td><code>(sep&nbsp;+&nbsp;...&nbsp;+&nbsp;pack)</code></td>
+<td><code>(a&nbsp;+&nbsp;(sep&nbsp;+&nbsp;(b&nbsp;+&nbsp;(sep&nbsp;+&nbsp;c))))</code></td>
 </tr>
 <tr>
-<td><code>(init + pack + ... + sep)</code></td>
-<td><code>((((((init + sep) + a) + sep) + b) + sep) + c)</code></td>
+<td><code>(init&nbsp;+&nbsp;pack&nbsp;+&nbsp;...&nbsp;+&nbsp;sep)</code></td>
+<td><code>((((((init&nbsp;+&nbsp;sep)&nbsp;+&nbsp;a)&nbsp;+&nbsp;sep)&nbsp;+&nbsp;b)&nbsp;+&nbsp;sep)&nbsp;+&nbsp;c)</code></td>
 </tr>
 <tr>
-<td><code>(sep + ... + pack + init)</code></td>
-<td><code>(a + (sep + (b + (sep + (c + (sep + init))))))</code></td>
+<td><code>(sep&nbsp;+&nbsp;...&nbsp;+&nbsp;pack&nbsp;+&nbsp;init)</code></td>
+<td><code>(a&nbsp;+&nbsp;(sep&nbsp;+&nbsp;(b&nbsp;+&nbsp;(sep&nbsp;+&nbsp;(c&nbsp;+&nbsp;(sep&nbsp;+&nbsp;init))))))</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -2947,7 +2949,7 @@ stock = <span class="n">0</span>;
 <span class="b">__builtin_print</span>(<span class="n">2</span> <span class="o">+</span> <span class="n">3</span> <span class="o">*</span> <span class="n">4</span>);</code></pre></figure>
 <div class="output"><div class="olab">Output</div><pre>14</pre></div>
 <p>All the forms together:</p>
-<div class="tw"><table>
+<div class="tw long"><table>
 <thead>
 <tr>
 <th>You write</th>
@@ -2956,27 +2958,27 @@ stock = <span class="n">0</span>;
 </thead>
 <tbody>
 <tr>
-<td><code>use x::a;</code></td>
+<td><code>use&nbsp;x::a;</code></td>
 <td>the name <code>a</code></td>
 </tr>
 <tr>
-<td><code>use space x;</code></td>
+<td><code>use&nbsp;space&nbsp;x;</code></td>
 <td>every name in <code>x</code></td>
 </tr>
 <tr>
-<td><code>use x::;</code></td>
+<td><code>use&nbsp;x::;</code></td>
 <td>every operator in <code>x</code></td>
 </tr>
 <tr>
-<td><code>use infix x::+;</code></td>
+<td><code>use&nbsp;infix&nbsp;x::+;</code></td>
 <td>only the infix <code>+</code> from <code>x</code></td>
 </tr>
 <tr>
-<td><code>use prefix x::-;</code></td>
+<td><code>use&nbsp;prefix&nbsp;x::-;</code></td>
 <td>only the prefix <code>-</code> from <code>x</code></td>
 </tr>
 <tr>
-<td><code>use infix x::;</code></td>
+<td><code>use&nbsp;infix&nbsp;x::;</code></td>
 <td>every infix operator in <code>x</code></td>
 </tr>
 </tbody>
@@ -3051,7 +3053,7 @@ without writing <code>tools::</code>.</p><p class="solink"><a href="#sol-14-3">S
 <p>Here's everything together: types, classes, an enum with methods, operators,
 a macro, a namespace, pattern matching, packs and folds. Read it top to bottom.
 By now, every line should make sense.</p>
-<figure class="code"><div class="bar"><span class="tag bake">Bakery, step 15</span><span class="tag kit">Starter kit</span><span class="sp"></span><button class="cp" type="button">Copy</button><a class="run" href="https://pielang.org/playground.html#code=LjogVGhlIHN0YXJ0ZXIga2l0LiBQaWUgaGFzIG5vIG9wZXJhdG9ycyBidWlsdCBpbiwgc28gd2UgbWFrZSBvdXIgb3duLgpwcmludCA9IF9fYnVpbHRpbl9wcmludDsKCmluZml4ICsgPSAoYSwgYikgPT4gX19idWlsdGluX2FkZChhLCBiKTsKaW5maXggKyA9IChhOiBTdHJpbmcsIGI6IFN0cmluZykgPT4gX19idWlsdGluX2NvbmNhdChhLCBiKTsKaW5maXggLSA9IChhLCBiKSA9PiBfX2J1aWx0aW5fc3ViKGEsIGIpOwppbmZpeCAqID0gKGEsIGIpID0%2BIF9fYnVpbHRpbl9tdWwoYSwgYik7CmluZml4IC8gPSAoYSwgYikgPT4gX19idWlsdGluX2RpdihhLCBiKTsKaW5maXggJSA9IChhLCBiKSA9PiBfX2J1aWx0aW5fbW9kKGEsIGIpOwpwcmVmaXggLSA9ICh4KSA9PiBfX2J1aWx0aW5fbmVnKHgpOwoKaW5maXggPT0gPSAoYSwgYikgPT4gX19idWlsdGluX2VxKGEsIGIpOwppbmZpeCAhPSA9IChhLCBiKSA9PiBfX2J1aWx0aW5fbm90KF9fYnVpbHRpbl9lcShhLCBiKSk7CmluZml4IDwgID0gKGEsIGIpID0%2BIF9fYnVpbHRpbl9sdChhLCBiKTsKaW5maXggPD0gPSAoYSwgYikgPT4gX19idWlsdGluX2xlcShhLCBiKTsKaW5maXggPiAgPSAoYSwgYikgPT4gX19idWlsdGluX2d0KGEsIGIpOwppbmZpeCA%2BPSA9IChhLCBiKSA9PiBfX2J1aWx0aW5fZ2VxKGEsIGIpOwoKaW5maXgoJiYpIGFuZCA9IChhLCBiKSA9PiBfX2J1aWx0aW5fYW5kKGEsIGIpOwppbmZpeCh8fCkgb3IgID0gKGEsIGIpID0%2BIF9fYnVpbHRpbl9vcihhLCBiKTsKcHJlZml4KCEpIG5vdCA9ICh4KSA9PiBfX2J1aWx0aW5fbm90KHgpOwoKbWl4Zml4KExPVyArKSBpZiA6IHRoZW4gOiBlbHNlIDogPQogICAgKGNvbmQsIGB5ZXNgLCBgbm9gKSA9PiBfX2J1aWx0aW5fZXZhbChfX2J1aWx0aW5fY29uZGl0aW9uYWwoY29uZCwgeWVzLCBubykpOwoKc3BhY2UgYmFrZXJ5IHsKICAgIG5hbWUgPSAiUGllJ3MgYmFrZXJ5IjsKCiAgICBGbGF2b3IgPSB1bmlvbiB7ICJhcHBsZSI7ICJjaGVycnkiOyAicGVjYW4iOyB9OwogICAgcHJpY2VzID0geyJhcHBsZSI6IDEyLCAiY2hlcnJ5IjogMTQsICJwZWNhbiI6IDE2fTsKICAgIHByaWNlT2YgPSAoZmxhdm9yOiBGbGF2b3IpOiBJbnQgPT4gX19idWlsdGluX2dldChwcmljZXMsIGZsYXZvcik7CgogICAgUGllID0gY2xhc3MgewogICAgICAgIGZsYXZvcjogRmxhdm9yID0gImFwcGxlIjsKICAgICAgICBwcmljZTogSW50ID0gcHJpY2VPZihmbGF2b3IpOwogICAgfTsKCiAgICBTdGF0dXMgPSBlbnVtIHsKICAgICAgICBCYWtpbmcgeyBtaW51dGVzOiBJbnQgfSwKICAgICAgICBSZWFkeSwKICAgICAgICBQYWlkIHsgY29pbnM6IEludCB9OwoKICAgICAgICBzaG93ID0gKCkgPT4gbWF0Y2ggc2VsZiB7CiAgICAgICAgICAgIHttfTogQmFraW5nID0%2BICJiYWtpbmcsIHttfSBtaW51dGVzIHRvIGdvIjsKICAgICAgICAgICAgOiBSZWFkeSAgICAgPT4gInJlYWR5IGZvciBwaWNrdXAiOwogICAgICAgICAgICB7Y306IFBhaWQgICA9PiAicGFpZCB7Y30gY29pbnMiOwogICAgICAgIH07CiAgICB9OwoKICAgIE9yZGVyID0gY2xhc3MgewogICAgICAgIGN1c3RvbWVyOiBTdHJpbmcgPSAiIjsKICAgICAgICBwaWVzID0ge307CiAgICAgICAgc3RhdHVzID0gU3RhdHVzLkJha2luZyhtaW51dGVzID0gMjApOwoKICAgICAgICBhZGQgPSAoZmxhdm9yOiBGbGF2b3IpID0%2BIF9fYnVpbHRpbl9wdXNoKHBpZXMsIFBpZShmbGF2b3IpKTsKICAgICAgICB0b3RhbCA9ICgpID0%2BIHsKICAgICAgICAgICAgb3dlZCA9IDA7CiAgICAgICAgICAgIGxvb3AgcGllIDogcGllcyB7CiAgICAgICAgICAgICAgICBvd2VkID0gb3dlZCArIHBpZS5wcmljZTsKICAgICAgICAgICAgfTsKICAgICAgICAgICAgb3dlZDsKICAgICAgICB9OwogICAgICAgIHBheSA9ICgpID0%2BIHN0YXR1cyA9IFN0YXR1cy5QYWlkKHRvdGFsKCkpOwogICAgICAgIHRvU3RyaW5nID0gKCkgPT4gIntjdXN0b21lcn06IHtzdGF0dXMuc2hvdygpfSI7CiAgICB9OwoKICAgIGluZml4KCopIG9mID0gKGNvdW50OiBJbnQsIGZsYXZvcjogRmxhdm9yKSA9PiBjb3VudCAqIHByaWNlT2YoZmxhdm9yKTsKCiAgICBtaXhmaXgoTE9XICspIHVubGVzcyA6IGRvIDogPSAoY29uZCwgYGJvZHlgKSA9PgogICAgICAgIF9fYnVpbHRpbl9ldmFsKF9fYnVpbHRpbl9jb25kaXRpb25hbChjb25kLCBgMGAsIGJvZHkpKTsKfTsKCnVzZSBzcGFjZSBiYWtlcnk7CnVzZSBiYWtlcnk6OjsKCm1vb2QgPSAob3dlZDogSW50KSA9PiBtYXRjaCBvd2VkIHsKICAgID0gMCAgICAgICAgID0%2BICJqdXN0IGxvb2tpbmciOwogICAgbiwgbiA8IDIwICAgPT4gImEgc25hY2siOwogICAgbiwgbiA8IDUwICAgPT4gImEgcHJvcGVyIGx1bmNoIjsKICAgIF8gICAgICAgICAgID0%2BICJhIGZlYXN0IjsKfTsKCnJlY2VpcHQgPSAoLi4ub3JkZXJzOiAuLi5PcmRlcikgPT4gewogICAgbmFtZXMgPSAob3JkZXJzLmN1c3RvbWVyICsgLi4uICsgIiwgIik7CiAgICB0aWxsID0gKDAgKyBvcmRlcnMudG90YWwoKSArIC4uLik7CiAgICBwcmludCgiU2VydmVkIHRvZGF5OiB7bmFtZXN9Iik7CiAgICBwcmludCgiSW4gdGhlIHRpbGw6IHt0aWxsfSBjb2lucyIpOwp9OwoKaG91ciA9IDk7CnVubGVzcyBob3VyID49IDcgZG8gcHJpbnQoIkNsb3NlZCEgQ29tZSBiYWNrIGF0IDcuIik7CnByaW50KCJ7bmFtZX0gaXMgb3Blbi4iKTsKCmFsaSA9IE9yZGVyKCJBbGkiKS4uYWRkKCJhcHBsZSIpLi5hZGQoInBlY2FuIik7CnNhbSA9IE9yZGVyKCJTYW0iKS4uYWRkKCJjaGVycnkiKTsKa2ltID0gT3JkZXIoIktpbSIpLi5hZGQoInBlY2FuIikuLmFkZCgicGVjYW4iKS4uYWRkKCJhcHBsZSIpOwoKcHJpbnQoYWxpKTsKbG9vcCBvcmRlciA6IHthbGksIHNhbSwga2ltfSB7CiAgICBvcmRlci5wYXkoKTsKICAgIHByaW50KG9yZGVyLCAiLSIsIG1vb2Qob3JkZXIudG90YWwoKSkpOwp9OwoKcHJpbnQoIlR3byBwZWNhbnMgd291bGQgY29zdCB7MiBvZiAicGVjYW4ifS4iKTsKcmVjZWlwdChhbGksIHNhbSwga2ltKTsK" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Run</a></div><pre><code><span class="k">space</span> bakery {
+<figure class="code long"><div class="bar"><span class="tag bake">Bakery, step 15</span><span class="tag kit">Starter kit</span><span class="sp"></span><button class="cp" type="button">Copy</button><a class="run" href="https://pielang.org/playground.html#code=LjogVGhlIHN0YXJ0ZXIga2l0LiBQaWUgaGFzIG5vIG9wZXJhdG9ycyBidWlsdCBpbiwgc28gd2UgbWFrZSBvdXIgb3duLgpwcmludCA9IF9fYnVpbHRpbl9wcmludDsKCmluZml4ICsgPSAoYSwgYikgPT4gX19idWlsdGluX2FkZChhLCBiKTsKaW5maXggKyA9IChhOiBTdHJpbmcsIGI6IFN0cmluZykgPT4gX19idWlsdGluX2NvbmNhdChhLCBiKTsKaW5maXggLSA9IChhLCBiKSA9PiBfX2J1aWx0aW5fc3ViKGEsIGIpOwppbmZpeCAqID0gKGEsIGIpID0%2BIF9fYnVpbHRpbl9tdWwoYSwgYik7CmluZml4IC8gPSAoYSwgYikgPT4gX19idWlsdGluX2RpdihhLCBiKTsKaW5maXggJSA9IChhLCBiKSA9PiBfX2J1aWx0aW5fbW9kKGEsIGIpOwpwcmVmaXggLSA9ICh4KSA9PiBfX2J1aWx0aW5fbmVnKHgpOwoKaW5maXggPT0gPSAoYSwgYikgPT4gX19idWlsdGluX2VxKGEsIGIpOwppbmZpeCAhPSA9IChhLCBiKSA9PiBfX2J1aWx0aW5fbm90KF9fYnVpbHRpbl9lcShhLCBiKSk7CmluZml4IDwgID0gKGEsIGIpID0%2BIF9fYnVpbHRpbl9sdChhLCBiKTsKaW5maXggPD0gPSAoYSwgYikgPT4gX19idWlsdGluX2xlcShhLCBiKTsKaW5maXggPiAgPSAoYSwgYikgPT4gX19idWlsdGluX2d0KGEsIGIpOwppbmZpeCA%2BPSA9IChhLCBiKSA9PiBfX2J1aWx0aW5fZ2VxKGEsIGIpOwoKaW5maXgoJiYpIGFuZCA9IChhLCBiKSA9PiBfX2J1aWx0aW5fYW5kKGEsIGIpOwppbmZpeCh8fCkgb3IgID0gKGEsIGIpID0%2BIF9fYnVpbHRpbl9vcihhLCBiKTsKcHJlZml4KCEpIG5vdCA9ICh4KSA9PiBfX2J1aWx0aW5fbm90KHgpOwoKbWl4Zml4KExPVyArKSBpZiA6IHRoZW4gOiBlbHNlIDogPQogICAgKGNvbmQsIGB5ZXNgLCBgbm9gKSA9PiBfX2J1aWx0aW5fZXZhbChfX2J1aWx0aW5fY29uZGl0aW9uYWwoY29uZCwgeWVzLCBubykpOwoKc3BhY2UgYmFrZXJ5IHsKICAgIG5hbWUgPSAiUGllJ3MgYmFrZXJ5IjsKCiAgICBGbGF2b3IgPSB1bmlvbiB7ICJhcHBsZSI7ICJjaGVycnkiOyAicGVjYW4iOyB9OwogICAgcHJpY2VzID0geyJhcHBsZSI6IDEyLCAiY2hlcnJ5IjogMTQsICJwZWNhbiI6IDE2fTsKICAgIHByaWNlT2YgPSAoZmxhdm9yOiBGbGF2b3IpOiBJbnQgPT4gX19idWlsdGluX2dldChwcmljZXMsIGZsYXZvcik7CgogICAgUGllID0gY2xhc3MgewogICAgICAgIGZsYXZvcjogRmxhdm9yID0gImFwcGxlIjsKICAgICAgICBwcmljZTogSW50ID0gcHJpY2VPZihmbGF2b3IpOwogICAgfTsKCiAgICBTdGF0dXMgPSBlbnVtIHsKICAgICAgICBCYWtpbmcgeyBtaW51dGVzOiBJbnQgfSwKICAgICAgICBSZWFkeSwKICAgICAgICBQYWlkIHsgY29pbnM6IEludCB9OwoKICAgICAgICBzaG93ID0gKCkgPT4gbWF0Y2ggc2VsZiB7CiAgICAgICAgICAgIHttfTogQmFraW5nID0%2BICJiYWtpbmcsIHttfSBtaW51dGVzIHRvIGdvIjsKICAgICAgICAgICAgOiBSZWFkeSAgICAgPT4gInJlYWR5IGZvciBwaWNrdXAiOwogICAgICAgICAgICB7Y306IFBhaWQgICA9PiAicGFpZCB7Y30gY29pbnMiOwogICAgICAgIH07CiAgICB9OwoKICAgIE9yZGVyID0gY2xhc3MgewogICAgICAgIGN1c3RvbWVyOiBTdHJpbmcgPSAiIjsKICAgICAgICBwaWVzID0ge307CiAgICAgICAgc3RhdHVzID0gU3RhdHVzLkJha2luZyhtaW51dGVzID0gMjApOwoKICAgICAgICBhZGQgPSAoZmxhdm9yOiBGbGF2b3IpID0%2BIF9fYnVpbHRpbl9wdXNoKHBpZXMsIFBpZShmbGF2b3IpKTsKICAgICAgICB0b3RhbCA9ICgpID0%2BIHsKICAgICAgICAgICAgb3dlZCA9IDA7CiAgICAgICAgICAgIGxvb3AgcGllIDogcGllcyB7CiAgICAgICAgICAgICAgICBvd2VkID0gb3dlZCArIHBpZS5wcmljZTsKICAgICAgICAgICAgfTsKICAgICAgICAgICAgb3dlZDsKICAgICAgICB9OwogICAgICAgIHBheSA9ICgpID0%2BIHN0YXR1cyA9IFN0YXR1cy5QYWlkKHRvdGFsKCkpOwogICAgICAgIHRvU3RyaW5nID0gKCkgPT4gIntjdXN0b21lcn06IHtzdGF0dXMuc2hvdygpfSI7CiAgICB9OwoKICAgIGluZml4KCopIG9mID0gKGNvdW50OiBJbnQsIGZsYXZvcjogRmxhdm9yKSA9PiBjb3VudCAqIHByaWNlT2YoZmxhdm9yKTsKCiAgICBtaXhmaXgoTE9XICspIHVubGVzcyA6IGRvIDogPSAoY29uZCwgYGJvZHlgKSA9PgogICAgICAgIF9fYnVpbHRpbl9ldmFsKF9fYnVpbHRpbl9jb25kaXRpb25hbChjb25kLCBgMGAsIGJvZHkpKTsKfTsKCnVzZSBzcGFjZSBiYWtlcnk7CnVzZSBiYWtlcnk6OjsKCm1vb2QgPSAob3dlZDogSW50KSA9PiBtYXRjaCBvd2VkIHsKICAgID0gMCAgICAgICAgID0%2BICJqdXN0IGxvb2tpbmciOwogICAgbiwgbiA8IDIwICAgPT4gImEgc25hY2siOwogICAgbiwgbiA8IDUwICAgPT4gImEgcHJvcGVyIGx1bmNoIjsKICAgIF8gICAgICAgICAgID0%2BICJhIGZlYXN0IjsKfTsKCnJlY2VpcHQgPSAoLi4ub3JkZXJzOiAuLi5PcmRlcikgPT4gewogICAgbmFtZXMgPSAob3JkZXJzLmN1c3RvbWVyICsgLi4uICsgIiwgIik7CiAgICB0aWxsID0gKDAgKyBvcmRlcnMudG90YWwoKSArIC4uLik7CiAgICBwcmludCgiU2VydmVkIHRvZGF5OiB7bmFtZXN9Iik7CiAgICBwcmludCgiSW4gdGhlIHRpbGw6IHt0aWxsfSBjb2lucyIpOwp9OwoKaG91ciA9IDk7CnVubGVzcyBob3VyID49IDcgZG8gcHJpbnQoIkNsb3NlZCEgQ29tZSBiYWNrIGF0IDcuIik7CnByaW50KCJ7bmFtZX0gaXMgb3Blbi4iKTsKCmFsaSA9IE9yZGVyKCJBbGkiKS4uYWRkKCJhcHBsZSIpLi5hZGQoInBlY2FuIik7CnNhbSA9IE9yZGVyKCJTYW0iKS4uYWRkKCJjaGVycnkiKTsKa2ltID0gT3JkZXIoIktpbSIpLi5hZGQoInBlY2FuIikuLmFkZCgicGVjYW4iKS4uYWRkKCJhcHBsZSIpOwoKcHJpbnQoYWxpKTsKbG9vcCBvcmRlciA6IHthbGksIHNhbSwga2ltfSB7CiAgICBvcmRlci5wYXkoKTsKICAgIHByaW50KG9yZGVyLCAiLSIsIG1vb2Qob3JkZXIudG90YWwoKSkpOwp9OwoKcHJpbnQoIlR3byBwZWNhbnMgd291bGQgY29zdCB7MiBvZiAicGVjYW4ifS4iKTsKcmVjZWlwdChhbGksIHNhbSwga2ltKTsK" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Run</a></div><pre><code><span class="k">space</span> bakery {
     name = <span class="s">"Pie's bakery"</span>;
 
     <span class="t">Flavor</span> = <span class="k">union</span> { <span class="s">"apple"</span>; <span class="s">"cherry"</span>; <span class="s">"pecan"</span>; };
@@ -3253,7 +3255,7 @@ this to confuse your friends.</p>
 Everything else, including every operator, is a name you define.</p>
 <h3 id="command-line">Command line</h3>
 
-<div class="tw"><table>
+<div class="tw long"><table>
 <thead>
 <tr>
 <th>Command</th>
@@ -3262,7 +3264,7 @@ Everything else, including every operator, is a name you define.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>pie file.pie</code></td>
+<td><code>pie&nbsp;file.pie</code></td>
 <td>Run a file</td>
 </tr>
 <tr>
@@ -3270,23 +3272,23 @@ Everything else, including every operator, is a name you define.</p>
 <td>Start the REPL</td>
 </tr>
 <tr>
-<td><code>pie -c "code"</code></td>
+<td><code>pie&nbsp;-c&nbsp;"code"</code></td>
 <td>Run code passed on the command line</td>
 </tr>
 <tr>
-<td><code>pie -t file.pie</code></td>
+<td><code>pie&nbsp;-t&nbsp;file.pie</code></td>
 <td>Print the tokens before running</td>
 </tr>
 <tr>
-<td><code>pie -a file.pie</code></td>
+<td><code>pie&nbsp;-a&nbsp;file.pie</code></td>
 <td>Print the parsed program before running</td>
 </tr>
 <tr>
-<td><code>pie -n file.pie</code></td>
+<td><code>pie&nbsp;-n&nbsp;file.pie</code></td>
 <td>Parse only, don't run</td>
 </tr>
 <tr>
-<td><code>pie -v</code></td>
+<td><code>pie&nbsp;-v</code></td>
 <td>Print the version</td>
 </tr>
 </tbody>
@@ -3297,7 +3299,7 @@ Everything else, including every operator, is a name you define.</p>
 <h3 id="builtins">Built-in functions</h3>
 
 <p>These are always available. Many accept named arguments.</p>
-<div class="tw"><table>
+<div class="tw long"><table>
 <thead>
 <tr>
 <th>Function</th>
@@ -3306,7 +3308,7 @@ Everything else, including every operator, is a name you define.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>__builtin_print(...values, sep = " ", end = "\n", show_hidden = false)</code></td>
+<td><code>__builtin_print(...values, sep&nbsp;=&nbsp;"&nbsp;", end&nbsp;=&nbsp;"\n", show_hidden&nbsp;=&nbsp;false)</code></td>
 <td>Prints values</td>
 </tr>
 <tr>
@@ -3422,7 +3424,7 @@ Everything else, including every operator, is a name you define.</p>
 <td>Runs a <code>Syntax</code> value</td>
 </tr>
 <tr>
-<td><code>__builtin_defer(expr, depth = 0)</code></td>
+<td><code>__builtin_defer(expr, depth&nbsp;=&nbsp;0)</code></td>
 <td>Runs <code>expr</code> when a scope ends</td>
 </tr>
 <tr>
@@ -3683,6 +3685,14 @@ body{font-size:10.5pt;line-height:1.5;background:#fff}
 .ch h3[id^=the-bakery],.ch h3#meet-the-bakery{font-size:17pt}
 .code,.output,.tw,blockquote{break-inside:avoid}
 .output{break-before:avoid}
+.ch p:has(+ .code),.ch p:has(+ .tw),.ch p:has(+ ul),.ch ul:has(+ .code){break-after:avoid}
+.ch h3 + p{break-after:avoid}
+.code.long,.tw.long{break-inside:auto}
+.tw{overflow:visible}
+tr{break-inside:avoid}
+thead{display:table-header-group}
+.code.long pre{orphans:4;widows:4}
+.code.long .bar{break-after:avoid}
 .code pre,.output pre{white-space:pre-wrap;overflow:visible;font-size:8.6pt;line-height:1.45}
 .bar{min-height:0;padding:4px 10px;font-size:8pt}
 .bar:not(:has(.tag)){display:none}

@@ -163,6 +163,8 @@ th,td{text-align:left;padding:9px 14px;border-bottom:1.5px solid var(--hair);ver
 th{background:var(--soft);color:var(--soft-ink);font-weight:800}
 tr:last-child td{border-bottom:0}
 td code{white-space:nowrap}
+td:first-child code{white-space:normal;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+td:last-child:not(:first-child){min-width:13em}
 @media(max-width:600px){table{font-size:14px}td code{white-space:normal}}
 </style>
 
@@ -233,6 +235,14 @@ body{font-size:10.5pt;line-height:1.5;background:#fff}
 .ch h3[id^=the-bakery],.ch h3#meet-the-bakery{font-size:17pt}
 .code,.output,.tw,blockquote{break-inside:avoid}
 .output{break-before:avoid}
+.ch p:has(+ .code),.ch p:has(+ .tw),.ch p:has(+ ul),.ch ul:has(+ .code){break-after:avoid}
+.ch h3 + p{break-after:avoid}
+.code.long,.tw.long{break-inside:auto}
+.tw{overflow:visible}
+tr{break-inside:avoid}
+thead{display:table-header-group}
+.code.long pre{orphans:4;widows:4}
+.code.long .bar{break-after:avoid}
 .code pre,.output pre{white-space:pre-wrap;overflow:visible;font-size:8.6pt;line-height:1.45}
 .bar{min-height:0;padding:4px 10px;font-size:8pt}
 .bar:not(:has(.tag)){display:none}
