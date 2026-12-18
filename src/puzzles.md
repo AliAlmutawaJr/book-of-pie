@@ -30,7 +30,7 @@ __builtin_print(6 * 7);
 ???
 
 ??? Hide and seek
-What does this print? Work it out before you press Run.
+What does this print?
 
 ```pie run
 __builtin_print("a");   .: __builtin_print("b");

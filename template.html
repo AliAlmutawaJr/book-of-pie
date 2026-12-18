@@ -117,7 +117,6 @@ code,pre{font-family:var(--mono);font-variant-ligatures:none}
 </style>
 <section class="sheet contents" id="contents">
 <h2>Contents</h2>
-<p class="sub">Read it front to back, or jump to what you need. Most chapters end with the next step of the bakery program, and a few puzzles.</p>
 <ol>{{TOC}}</ol>
 </section>
 </div>
@@ -136,7 +135,8 @@ code,pre{font-family:var(--mono);font-variant-ligatures:none}
 .mini span{width:100%;font-weight:800;color:var(--pan-ink)}
 .mini a{color:var(--ink-soft);text-decoration:none;font-weight:700}
 .mini a:hover{color:var(--berry);text-decoration:underline}
-.ch>p:first-of-type::first-letter{font:400 3.3em/.8 var(--display);float:left;margin:.08em .1em 0 0;color:var(--pan)}
+.ch>p:first-of-type{min-height:2lh}
+.ch>p:first-of-type::first-letter{font-family:var(--display);font-weight:400;initial-letter:2;-webkit-initial-letter:2;margin-right:.12em;color:var(--pan)}
 .ch .code,.ch .output,.ch .tw,.ch blockquote,.ch h3,.ch ul{clear:both}
 .ch h3{font:800 25px/1.25 var(--body);margin:46px 0 10px;color:var(--pan-ink)}
 .ch h3[id^=the-bakery],.ch h3#meet-the-bakery{font:400 30px/1.1 var(--display);padding-top:26px;border-top:3px dashed var(--hair)}
@@ -150,6 +150,9 @@ code,pre{font-family:var(--mono);font-variant-ligatures:none}
 .puzzle:nth-of-type(2n) .pzh .sk .f{fill:var(--crust)}
 .pzh h4{margin:0;font:400 24px/1.15 var(--display);color:var(--ink)}
 .solink{font-weight:800;margin:4px 0 10px}
+.print-only{display:none}
+.receipt{display:none}
+.solref,.contents .pg,.kitpage,.titlepage{display:none}
 .sol{background:var(--card)}
 .pn{clear:both;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:48px;padding-top:26px;border-top:3px solid var(--line)}
 .pn a{display:flex;flex-direction:column;gap:2px;padding:14px 18px;border:2.5px solid var(--outline);border-radius:14px;background:var(--plate);color:var(--ink);text-decoration:none;box-shadow:4px 4px 0 var(--outline)}
@@ -211,14 +214,58 @@ td:last-child:not(:first-child){min-width:13em}
 <style>
 @page{size:A4;margin:18mm 17mm 20mm;@bottom-center{content:counter(page);font:700 9pt Nunito,sans-serif;color:#5C4436}}
 @page:first{margin:0;@bottom-center{content:none}}
+@page receipt{margin:0;@bottom-center{content:none}}
+@page blankp{@bottom-center{content:none}}
+@page titlep{@bottom-center{content:none}}
+.blankp{page:blankp;break-before:page;break-after:page;height:1px}
 @media print{
 :root,:root[data-theme=dark]{--plate:#fff;--card:#fff;--ink:#28150B;--ink-soft:#5C4436;--line:#28150B;--hair:#D9DEE3;--code-bg:#fff;--code-ink:#28150B;--out-bg:#FFF6E6;--out-ink:#28150B;--band:#FFBA57;--band-ink:#28150B;--accent:#FFBA57;--accent-ink:#28150B;--soft:#FFE2B3;--soft-ink:#28150B;--pan:#BF6024;--pan-ink:#9C4A16;--berry:#28150B;--outline:#28150B;--console-accent:#9C4A16;--error-ink:#B3261E;--tok-comment:#7A6A60;--tok-string:#2F7A3E;--tok-number:#8A3FA8;--tok-keyword:#B5541C;--tok-constant:#8A3FA8;--tok-type:#3446B8;--tok-builtin:#7A5A00;--tok-op:#C0294A;--tok-fn:#1D5E86;--tok-member:#5C4436;--tok-punct:#6E5A4E;--tok-syntax-bg:rgba(255,186,87,.28);--tok-interp-bg:rgba(52,70,184,.08);color-scheme:light}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{font-size:10.5pt;line-height:1.5;background:#fff}
-.top,.actions,.printnote,.cp,.run,.foot,.pn,.solink{display:none!important}
+.top,.actions,.printnote,.cp,.run,.foot,.pn,.solink,.web-only{display:none!important}
+.puzzle:not(.sol) .pzh{position:relative}
+.puzzle:not(.sol) .solref{display:block;position:absolute;right:0;top:50%;transform:translateY(-50%);font:italic 600 9pt/1 var(--body);color:#5C4436}
+.contents .pg{display:block;margin-left:auto;padding-left:16px;font:400 18pt/1 var(--display);color:var(--choc)}
+.kitpage{display:block;break-before:page}
+.kitpage .kitend{margin:14px 0 0}
+.titlepage{display:flex!important;page:titlep;break-before:page;break-after:page;height:250mm;position:relative;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:25mm;box-sizing:border-box}
+.titlepage svg{width:46mm;height:44mm;margin-bottom:12mm}
+.titlepage h2{font:400 46pt/1 var(--display);color:#28150B;margin:0}
+.titlepage p{font:600 13pt/1.3 var(--body);color:#5C4436;margin:5mm 0 0}
+.titlepage .where{position:absolute;left:0;right:0;bottom:4mm;margin:0;font:800 8pt/1 Nunito;letter-spacing:.14em;text-transform:uppercase}
+.titlepage .where span{margin:0 .6em;opacity:.6}
+.kitpage h2{font:400 26pt/1.1 var(--display);margin:0 0 6px}
+.kitpage p{margin:0 0 14px}
+.receipt{display:flex!important;page:receipt;width:210mm;height:297mm;margin:0;background:#FFBA57;align-items:center;justify-content:center;break-before:left;break-after:page;overflow:hidden;contain:paint}
+.rw{position:relative;transform:rotate(-1.6deg)}
+.rw::before{content:"";position:absolute;inset:0;transform:translate(7px,7px);background:#28150B;clip-path:polygon(0.000% 0,2.941% 9px,5.882% 0,8.824% 9px,11.765% 0,14.706% 9px,17.647% 0,20.588% 9px,23.529% 0,26.471% 9px,29.412% 0,32.353% 9px,35.294% 0,38.235% 9px,41.176% 0,44.118% 9px,47.059% 0,50.000% 9px,52.941% 0,55.882% 9px,58.824% 0,61.765% 9px,64.706% 0,67.647% 9px,70.588% 0,73.529% 9px,76.471% 0,79.412% 9px,82.353% 0,85.294% 9px,88.235% 0,91.176% 9px,94.118% 0,97.059% 9px,100.000% 0,100.000% 100%,97.059% calc(100% - 9px),94.118% 100%,91.176% calc(100% - 9px),88.235% 100%,85.294% calc(100% - 9px),82.353% 100%,79.412% calc(100% - 9px),76.471% 100%,73.529% calc(100% - 9px),70.588% 100%,67.647% calc(100% - 9px),64.706% 100%,61.765% calc(100% - 9px),58.824% 100%,55.882% calc(100% - 9px),52.941% 100%,50.000% calc(100% - 9px),47.059% 100%,44.118% calc(100% - 9px),41.176% 100%,38.235% calc(100% - 9px),35.294% 100%,32.353% calc(100% - 9px),29.412% 100%,26.471% calc(100% - 9px),23.529% 100%,20.588% calc(100% - 9px),17.647% 100%,14.706% calc(100% - 9px),11.765% 100%,8.824% calc(100% - 9px),5.882% 100%,2.941% calc(100% - 9px),0.000% 100%)}
+.rc{position:relative}
+.rc{width:112mm;background:#FFFDF8;clip-path:polygon(0.000% 0,2.941% 9px,5.882% 0,8.824% 9px,11.765% 0,14.706% 9px,17.647% 0,20.588% 9px,23.529% 0,26.471% 9px,29.412% 0,32.353% 9px,35.294% 0,38.235% 9px,41.176% 0,44.118% 9px,47.059% 0,50.000% 9px,52.941% 0,55.882% 9px,58.824% 0,61.765% 9px,64.706% 0,67.647% 9px,70.588% 0,73.529% 9px,76.471% 0,79.412% 9px,82.353% 0,85.294% 9px,88.235% 0,91.176% 9px,94.118% 0,97.059% 9px,100.000% 0,100.000% 100%,97.059% calc(100% - 9px),94.118% 100%,91.176% calc(100% - 9px),88.235% 100%,85.294% calc(100% - 9px),82.353% 100%,79.412% calc(100% - 9px),76.471% 100%,73.529% calc(100% - 9px),70.588% 100%,67.647% calc(100% - 9px),64.706% 100%,61.765% calc(100% - 9px),58.824% 100%,55.882% calc(100% - 9px),52.941% 100%,50.000% calc(100% - 9px),47.059% 100%,44.118% calc(100% - 9px),41.176% 100%,38.235% calc(100% - 9px),35.294% 100%,32.353% calc(100% - 9px),29.412% 100%,26.471% calc(100% - 9px),23.529% 100%,20.588% calc(100% - 9px),17.647% 100%,14.706% calc(100% - 9px),11.765% 100%,8.824% calc(100% - 9px),5.882% 100%,2.941% calc(100% - 9px),0.000% 100%);padding:15mm 9mm 12mm;box-sizing:border-box;font:400 9.6pt/1.55 var(--mono);color:#28150B}
+.rc .rc-c{text-align:center}
+.rpie{display:block;width:22mm;height:21mm;margin:0 auto}
+.rc .rc-shop{font:400 22pt/1 var(--display);letter-spacing:.5px;margin-top:6px;text-align:center}
+.rc .rc-sm{font-size:8.4pt;color:#5C4436;text-align:center}
+.rc .rc-row.rc-sm{text-align:left}
+.rc .rc-rule{border-top:1.6px dashed #28150B;margin:9px 0}
+.rc .rc-row{display:flex;justify-content:space-between;gap:10px}
+.rc h2{font:400 40pt/.98 var(--display);margin:12px 0 6px;text-align:center;color:#28150B}
+.rc .rc-it{display:flex;align-items:baseline;gap:7px}
+.rc .rc-it .rc-n{text-wrap:balance}
+.rc .rc-it>span:first-child{width:2ch;flex:none}
+.rc .rc-it .rc-d{flex:1;min-width:4mm;border-bottom:1.6px dotted #28150B;transform:translateY(-3px)}
+.rc .rc-it .rp{flex:none}
+.rc .rc-it code{font:inherit;background:none;padding:0;border:0}
+.rc .rc-tot{font-weight:700;font-size:11pt}
+.rc .rc-bar{display:block;margin:10px auto 2px;width:70mm;height:13mm;fill:#28150B}
+.ch:not(#solutions) .opener .cno,.ch:not(#solutions) .opener .mini,.ch:not(#solutions) .opener .sk.big{display:none!important}
+
+.print-only{display:inline!important}
 .page[hidden],.page{display:block!important}
 :root,:root[data-theme=dark]{--blob:#FFC67E;--sketch:#28150B;--crust:#FFBA57;--band-btn2-bg:#FFF6E6;--choc:#28150B}
 .puzzle{box-shadow:none;break-inside:avoid;background:#fff}
+.puzzle{position:relative}
+.puzzle .more{position:absolute;right:4px;top:100%;margin:10px 0 0;display:flex;align-items:center;gap:6px;white-space:nowrap;font:italic 600 10pt/1.2 var(--body);color:#5C4436}
+.puzzle .more svg{flex:none;overflow:visible;color:#28150B}
 .sk.big{margin:0 0 8px 16px}
 .cover>.sk{display:none}
 .lg-l{display:block!important}.lg-d{display:none!important}
@@ -238,7 +285,9 @@ body{font-size:10.5pt;line-height:1.5;background:#fff}
 .ch h3[id^=the-bakery],.ch h3#meet-the-bakery{font-size:17pt}
 .code,.output,.tw,blockquote{break-inside:avoid}
 .output{break-before:avoid}
-.ch p:has(+ .code),.ch p:has(+ .tw),.ch p:has(+ ul),.ch ul:has(+ .code){break-after:avoid}
+.ch p:has(+ .code),.ch p:has(+ .ex),.ch p:has(+ .tw),.ch p:has(+ ul),.ch ul:has(+ .code),.ch ul:has(+ .ex){break-after:avoid}
+.ex{break-inside:avoid}
+.ex:has(.code.long){break-inside:auto}
 .ch h3 + p{break-after:avoid}
 .code.long,.tw.long{break-inside:auto}
 .tw{overflow:visible}

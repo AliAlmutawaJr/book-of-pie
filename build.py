@@ -78,6 +78,8 @@ import urllib.parse
 def b64(s): return urllib.parse.quote(base64.b64encode(s.encode()).decode(), safe="")
 
 blocks = []
+PARTS = []
+
 def fence(m):
     lang, info, body = m.group(1), (m.group(2) or "").split(), m.group(3)
     n = len(blocks)
@@ -95,10 +97,11 @@ def fence(m):
         if run and run.startswith("error"): tags += '<span class="tag err">Stops with an error</span>'
         btns = '<button class="cp" type="button">Copy</button>'
         if run:
-            full = (PRELUDE if starter else "") + body + "\n"
+            if "part" in info: PARTS.append(body)
+            full = (PRELUDE if starter else "") + ("\n\n".join(PARTS) if "part" in info else body) + "\n"
             btns += f'<a class="run" href="{PLAY}{b64(full)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Run</a>'
         cls = "code err" if run and run.startswith("error") else "code"
-        if body.count("\n") > 20: cls += " long"
+        if body.count("\n") > 30: cls += " long"
         blocks.append(f'<figure class="{cls}"><div class="bar">{tags}<span class="sp"></span>{btns}</div><pre><code>{hl(body)}</code></pre></figure>')
     return f"\n\nPHBLOCK{n}END\n\n"
 
@@ -143,19 +146,30 @@ def slug(t):
 
 def inline(t): return markdown.markdown(t).removeprefix("<p>").removesuffix("</p>")
 
+CHNUM = {cid: n for n, cid in enumerate(re.findall(r"^# .*? \{#([\w-]+)\}", src, flags=re.M), 1)}
+
 def md(t):
+    t = re.sub(r"\[\[ch:([\w-]+)\]\]", lambda mm: f"chapter {CHNUM[mm.group(1)]}", t)
+    t = re.sub(r"\[\[ref:([\w-]+)\|(.*?)\]\]", lambda mm: f'<span class="web-only">{mm.group(2)}</span><span class="print-only pref" data-ref="{mm.group(1)}">on page 000</span>', t)
+    t = re.sub(r"\[\[pg:([\w-]+)\]\]", lambda mm: f'<span class="print-only pref" data-ref="{mm.group(1)}" data-form="paren"> (page 000)</span>', t)
+    t = re.sub(r"\[\[(web|print): (.*?)\]\]", lambda mm: f'<span class="{mm.group(1)}-only">{mm.group(2)}</span>', t, flags=re.S)
     h = markdown.markdown(t, extensions=["tables"])
+    h = re.sub(r"<code>([^<]{1,16})</code>", lambda mm: "<code>" + mm.group(1).replace(" ", "&nbsp;") + "</code>", h)
     h = re.sub(r"<p>PHBLOCK(\d+)END</p>", lambda mm: blocks[int(mm.group(1))], h)
-    h = re.sub(r"<table>(.*?)</table>", lambda mm: f'<div class="tw{" long" if mm.group(1).count("<tr>") > 6 else ""}"><table>{mm.group(1)}</table></div>', h, flags=re.S)
+    h = re.sub(r'(<figure class="code[^"]*">(?:(?!</figure>).)*</figure>)\s*(<div class="output">(?:(?!</pre>).)*</pre></div>)', r'<div class="ex">\1\2</div>', h, flags=re.S)
+    h = re.sub(r"<table>(.*?)</table>", lambda mm: f'<div class="tw{" long" if mm.group(1).count("<tr>") > 20 else ""}"><table>{mm.group(1)}</table></div>', h, flags=re.S)
     h = re.sub(r"<code>(.*?)</code>", lambda mm: "<code>" + mm.group(1).replace("\\|", "|") + "</code>", h)
     h = re.sub(r"<td><code>(.*?)</code>", lambda mm: "<td><code>" + mm.group(1).replace(" ", "&nbsp;").replace(",&nbsp;", ", ") + "</code>", h)
     return re.sub(r'<a href="(https?:[^"]+)">', r'<a href="\1" target="_blank" rel="noopener">', h)
 
 chapters = []
+words = {}
 for part in re.split(r"^# ", src, flags=re.M)[1:]:
     head, body = part.split("\n", 1)
     m = re.match(r"(.*?)\s*\{#([\w-]+)\}$", head)
     title, cid = m.group(1), m.group(2); used.add(cid)
+    code = sum(blocks[int(n)].count("\n") + 1 for n in re.findall(r"PHBLOCK(\d+)END", body))
+    words[cid] = len(re.sub(r"PHBLOCK\d+END", "", body).split()) / 150 + code / 8
     secs = []
     def h2(mm):
         t = mm.group(1); x = re.match(r"(.*?)\s*\{#([\w-]+)\}$", t)
@@ -186,7 +200,7 @@ BLURB = {
  "whole-bakery": "Everything, together, in one program.",
  "corners": "The delightful consequences of being consistent.",
  "reference": "Keywords, the command line and every built-in.",
- "solutions": "Answers to every puzzle, with explanations.",
+ "solutions": "",
 }
 
 sol_html = ""
@@ -199,23 +213,66 @@ for i, ch in enumerate(chapters, 1):
     for j, (pt, q, a) in enumerate(ps, 1):
         n = f"{i}.{j}"
         cards += (f'<div class="puzzle" id="pz-{i}-{j}"><div class="pzh">{sketch(f"pz{n}", n, 76, 66)}'
-                  f'<h4>{inline(pt)}</h4></div>{md(q)}'
+                  f'<h4>{inline(pt)}</h4><span class="solref">Solution: page <span data-sid="solp-{i}-{j}">000</span></span></div>{md(q)}'
                   f'<p class="solink"><a href="#sol-{i}-{j}">See the solution</a></p></div>')
         sol_html += (f'<div class="puzzle sol" id="sol-{i}-{j}"><div class="pzh">{sketch(f"sl{n}", n, 76, 66)}'
                      f'<h4>{inline(pt)}</h4></div>{md(a)}'
                      f'<p class="solink"><a href="#pz-{i}-{j}">Back to the puzzle</a></p></div>')
     ch[2].append(("Puzzles", f"puzzles-{cid}"))
+    intro = md("[[web: Open the [playground](https://pielang.org/playground.html) in another tab. For each puzzle, "
+               "write your answer there, or press the puzzle's Run button to load its code, then press **Run** to check it.]]"
+               "[[print: Open the playground at pielang.org/playground.html. For each puzzle, type your answer "
+               "or the puzzle's code in, then press **Run** to check it.]]") if cid == chapters[0][1] else ""
     ch[3] += (f'<h3 id="puzzles-{cid}" class="pzt">Puzzles</h3>'
-              f'<p>Try these before peeking. The solutions are at the back of the book.</p>{cards}')
-chapters[-1][3] = ('<p>Here are the answers, with a short explanation of why. Each one has a Run '
-                   'button, so you can poke at it some more.</p>' + sol_html)
+              f'{intro}{cards}')
+chapters[-1][3] = sol_html
 
 nav = "".join(f'<a href="#{cid}" data-p="{cid}">{esc(t)}</a>' for t, cid, _, _ in chapters)
 toc = "".join(
     f'<li><a href="#{cid}">{sketch(f"toc{i}", str(i) if cid != "solutions" else "?", 62, 56, "no")}'
-    f'<span class="tt"><strong>{esc(t)}</strong><small>{BLURB.get(cid, "")}</small></span></a></li>'
+    f'<span class="tt"><strong>{esc(t)}</strong>{f"<small>{BLURB[cid]}</small>" if BLURB.get(cid) else ""}</span><span class="pg" data-sid="toc-{cid}">000</span></a></li>'
     for i, (t, cid, _, _) in enumerate(chapters, 1))
 
+P = ("212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 221312 231212 112232 122132 122231 113222 "
+     "123122 123221 223211 221132 221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 212123 212321 "
+     "232121 111323 131123 131321 112313 132113 132311 211313 231113 231311 112133 112331 132131 113123 113321 133121 "
+     "313121 211331 231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 314111 221411 431111 111224 "
+     "111422 121124 121421 141122 141221 112214 112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 "
+     "111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 214121 412121 111143 111341 131141 114113 "
+     "114311 411113 411311 113141 114131 311141 411131 211412 211214 211232 2331112").split()
+def code128(text):
+    vals = [104] + [ord(c) - 32 for c in text]
+    vals.append(sum(v * max(i, 1) for i, v in enumerate(vals)) % 103)
+    return "".join(P[v] for v in vals) + P[106]
+
+EGG = {
+ "first-bite": "314159265358979", "values": "TYPES ARE VALUES", "names": "NOTHING IS SACRED",
+ "functions": "NO RETURN POLICY", "operators": "SOME ASSEMBLY REQUIRED", "control-flow": "BABY ONE MORE TIME!",
+ "classes": "SELF-CHECKOUT", "types": "VALUES ARE TYPES", "unpacking": "AVENGERS, DISASSEMBLE!",
+ "matching": "THANK YOU, NEXT!", "enums": "Some(Pie)", "packs": "TWO-FOLD", "syntax": "$WHAT $IF",
+ "namespaces": "use the::force;", "whole-bakery": "EVERYTHING, ALL AT ONCE", "corners": "2 + 2 = 5",
+ "reference": "__builtin_everything",
+}
+
+def receipt(i, t, cid, secs):
+    x = 0; bars = ""
+    for k, w in enumerate(map(int, code128(EGG[cid]))):
+        if k % 2 == 0: bars += f'<rect x="{x}" y="0" width="{w}" height="46"/>'
+        x += w
+    items = "".join(f'<div class="rc-it"><span data-sid="q-{sid}">1</span><span class="rc-n">{inline(st)}</span><span class="rc-d"></span><span class="rp" data-sid="{sid}"></span></div>' for st, sid in secs)
+    bake = max(5, round(words[cid] / 5) * 5)
+    n = len(chapters) - 1
+    return f'''<section class="receipt" aria-hidden="true"><div class="rw"><div class="rc">
+<svg class="rpie" viewBox="0 0 500 473">{PIE}</svg><div class="rc-shop">THE BAKERY</div><div class="rc-sm">thebookofpie.com · est. 2026</div>
+<div class="rc-rule"></div><div class="rc-c">ORDER #{i:02d}</div><h2>{esc(t)}</h2><div class="rc-rule"></div>
+<div class="rc-row rc-sm"><span>QTY ITEM</span><span>PAGE</span></div>{items}<div class="rc-rule"></div>
+<div class="rc-row"><span>{len(secs)} ITEM{"S" if len(secs) != 1 else ""}</span><span>PAGES <span class="rr" data-cid="{cid}"></span></span></div>
+<div class="rc-row rc-tot"><span>TOTAL BAKE TIME</span><span>~{bake} MIN</span></div><div class="rc-rule"></div>
+<div class="rc-c">THANK YOU, COME AGAIN!</div><svg class="rc-bar" viewBox="0 0 {x} 46" preserveAspectRatio="none" shape-rendering="crispEdges">{bars}</svg>
+<div class="rc-c rc-sm">{i:02d}/{n}-{re.sub(r"[^A-Z]+", "-", t.upper()).strip("-")}</div></div></div></section>
+'''
+
+PIE = re.search(r"<svg[^>]*>(.*)</svg>", (ROOT / "pie.svg").read_text(), re.S).group(1)
 body = ""
 for i, (t, cid, secs, h) in enumerate(chapters, 1):
     minis = "".join(f'<a href="#{sid}">{inline(st)}</a>' for st, sid in secs)
@@ -230,6 +287,7 @@ for i, (t, cid, secs, h) in enumerate(chapters, 1):
            else '<a class="next" href="#home"><small>Back to</small><span>The cover</span></a>')
     pn += '</nav>'
     mini = f'<nav class="mini" aria-label="In this chapter"><span>In this chapter</span>{minis}</nav>' if minis else ""
+    if cid != "solutions": body += receipt(i, t, cid, secs)
     body += f'''<section class="page sheet ch" id="{cid}">
 <header class="opener">{big}<p class="cno">{label}</p><h2>{esc(t)}</h2>
 {mini}</header>
@@ -256,7 +314,6 @@ def pattern():
                   f'<ellipse class="dot" cx="50" cy="45" rx="34" ry="31"/><path class="ring" d="{inner}" style="stroke-width:{2.2 / sc:.2f}"/></g>')
     return f'<svg class="pat" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid slice">{"".join(out)}{rings}</svg>'
 
-PIE = re.search(r"<svg[^>]*>(.*)</svg>", (ROOT / "pie.svg").read_text(), re.S).group(1)
 def wall():
     r = random.Random(9); out = ""
     for gy in range(-40, 1180, 130):
@@ -268,7 +325,17 @@ bigpie = f'<svg class="pie" viewBox="0 0 500 473" style="left:247px;top:548px;wi
 
 deco = "".join(sketch(f"cover{k}", "", 100, 90, f"d{k}") for k in range(1, 4))
 tpl = (ROOT / "template.html").read_text()
+body += ('<section class="kitpage" aria-hidden="true"><h2>The starter kit</h2>'
+         '<p>Examples tagged <strong>starter kit</strong> need this code above them to run in the playground. '
+         'It\'s ready to copy at thebookofpie.com.</p>'
+         f'<figure class="code"><div class="bar"><span class="tag kit">Starter kit</span></div>'
+         f'<pre><code>{hl(PRELUDE.strip())}</code></pre></figure>'
+         '</section>\n')
+TITLE = (f'<section class="titlepage" aria-hidden="true"><svg viewBox="0 0 500 473">{PIE}</svg>'
+         '<h2>The Book of Pie</h2><p>A guide to the Pie programming language</p>'
+         '<p class="where">pielang.org<span>·</span>thebookofpie.com</p></section>\n')
 out = (tpl.replace("{{NAV}}", nav).replace("{{TOC}}", toc).replace("{{BODY}}", body)
           .replace("{{DECO}}", deco).replace("{{WALL}}", wall()).replace("{{BIGPIE}}", bigpie).replace("{{COUNT}}", str(len(chapters))))
+out = out.replace('<section class="sheet contents"', TITLE + '<section class="sheet contents"', 1)
 (ROOT / "index.html").write_text(out)
 print("chapters", len(chapters), "blocks", len(blocks), "puzzles", sum(len(v) for v in puzzles.values()), "bytes", len(out))
