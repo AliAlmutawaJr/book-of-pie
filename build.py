@@ -331,11 +331,16 @@ body += ('<section class="kitpage" aria-hidden="true"><h2>The starter kit</h2>'
          f'<figure class="code"><div class="bar"><span class="tag kit">Starter kit</span></div>'
          f'<pre><code>{hl(PRELUDE.strip())}</code></pre></figure>'
          '</section>\n')
+COPY = ('<section class="copypage" aria-hidden="true"><div class="cr">'
+        '<p class="t">The Book of Pie</p><p>A guide to the Pie programming language</p>'
+        '<p><b>© 2027 Ali Almutawa Jr.</b><br>All rights reserved.</p>'
+        '<p>Read it online at thebookofpie.com<br>The Pie programming language: pielang.org</p>'
+        '<p>First edition, 2027</p></div></section>\n')
 TITLE = (f'<section class="titlepage" aria-hidden="true"><svg viewBox="0 0 500 473">{PIE}</svg>'
          '<h2>The Book of Pie</h2><p>A guide to the Pie programming language</p>'
          '<p class="where">pielang.org<span>·</span>thebookofpie.com</p></section>\n')
 out = (tpl.replace("{{NAV}}", nav).replace("{{TOC}}", toc).replace("{{BODY}}", body)
           .replace("{{DECO}}", deco).replace("{{WALL}}", wall()).replace("{{BIGPIE}}", bigpie).replace("{{COUNT}}", str(len(chapters))))
-out = out.replace('<section class="sheet contents"', TITLE + '<section class="sheet contents"', 1)
+out = out.replace('<section class="sheet contents"', COPY + TITLE + '<section class="sheet contents"', 1)
 (ROOT / "index.html").write_text(out)
 print("chapters", len(chapters), "blocks", len(blocks), "puzzles", sum(len(v) for v in puzzles.values()), "bytes", len(out))

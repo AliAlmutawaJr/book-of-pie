@@ -51,7 +51,7 @@ def blanks(pdf):
     starter kit, the very last page, on left-hand (even) ones."""
     pages = [norm(pg.extract_text()) for pg in PdfReader(pdf).pages]
     rec = [i for i, t in enumerate(pages) if "THANK YOU, COME AGAIN" in t]
-    starts = ([next(i for i, t in enumerate(pages) if i > 0 and "A guide to the Pie programming language" in t)]
+    starts = ([next(i for i, t in enumerate(pages) if i > 0 and "A guide to the Pie programming language" in t and "All rights reserved" not in t)]
               + [next(i for i, t in enumerate(pages) if "Contents" in t)] + rec
               + [next(i for i, t in enumerate(pages) if "Back of the book" in t)]
               + [max(i for i, t in enumerate(pages) if "The starter kit" in t)])

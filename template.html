@@ -78,6 +78,7 @@ code,pre{font-family:var(--mono);font-variant-ligatures:none}
 <p class="bk-k">A guide to the Pie programming language</p>
 <h1 class="bk-t">The Book<br>of Pie</h1>
 {{BIGPIE}}
+<p class="bk-by">Ali Almutawa Jr.</p>
 </section>
 <section class="cover">
 {{DECO}}
@@ -152,7 +153,7 @@ code,pre{font-family:var(--mono);font-variant-ligatures:none}
 .solink{font-weight:800;margin:4px 0 10px}
 .print-only{display:none}
 .receipt{display:none}
-.solref,.contents .pg,.kitpage,.titlepage{display:none}
+.solref,.contents .pg,.kitpage,.titlepage,.copypage{display:none}
 .sol{background:var(--card)}
 .pn{clear:both;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:48px;padding-top:26px;border-top:3px solid var(--line)}
 .pn a{display:flex;flex-direction:column;gap:2px;padding:14px 18px;border:2.5px solid var(--outline);border-radius:14px;background:var(--plate);color:var(--ink);text-decoration:none;box-shadow:4px 4px 0 var(--outline)}
@@ -228,6 +229,11 @@ body{font-size:10.5pt;line-height:1.5;background:#fff}
 .contents .pg{display:block;margin-left:auto;padding-left:16px;font:400 18pt/1 var(--display);color:var(--choc)}
 .kitpage{display:block;break-before:page}
 .kitpage .kitend{margin:14px 0 0}
+.copypage{display:block!important;page:titlep;break-before:page;break-after:page;height:255mm;position:relative}
+.copypage .cr{position:absolute;left:0;right:0;bottom:6mm;font:400 9pt/1.6 var(--body);color:#5C4436}
+.copypage p{margin:0 0 3.2mm}
+.copypage .t{font:400 13pt/1.2 var(--display);color:#28150B;margin-bottom:1mm}
+.copypage b{font-weight:800;color:#28150B}
 .titlepage{display:flex!important;page:titlep;break-before:page;break-after:page;height:250mm;position:relative;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:25mm;box-sizing:border-box}
 .titlepage svg{width:46mm;height:44mm;margin-bottom:12mm}
 .titlepage h2{font:400 46pt/1 var(--display);color:#28150B;margin:0}
@@ -277,6 +283,7 @@ body{font-size:10.5pt;line-height:1.5;background:#fff}
 .bk-k,.bk-t{position:absolute;left:112px;width:570px;margin:0;text-align:center}
 .bk-k{top:300px;font:800 17px Nunito,sans-serif}
 .bk-t{top:340px;font:400 104px/.9 "Lilita One",sans-serif;letter-spacing:-1px}
+.bk-by{position:absolute;left:50%;top:950px;margin:0;transform:translateX(-50%) rotate(-2deg);padding:12px 34px;background:#FFF6E6;border:4px solid #28150B;border-radius:18px;box-shadow:7px 7px 0 #28150B;font:800 26px Nunito,sans-serif;color:#28150B;white-space:nowrap}
 .sheet.contents{break-before:auto}
 .sheet{max-width:none;margin:0;border:0;border-radius:0;box-shadow:none;padding:0;break-before:page}
 .contents li a{padding:7px 4px}
