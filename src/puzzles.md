@@ -794,8 +794,8 @@ print(a, b);
 6 100
 ```
 
-The code is only looked at when it runs. The second time, `x * 2` has been
-assigned.
+`x` didn't exist yet when the code was written, so it's looked up when the
+code runs. The second time, `x * 2` has been assigned.
 ???
 
 ??? Until

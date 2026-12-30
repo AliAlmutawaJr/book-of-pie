@@ -1,6 +1,7 @@
 import asyncio, pathlib, re
 from playwright.async_api import async_playwright
 from pypdf import PdfReader, PdfWriter
+from pypdf.generic import RectangleObject
 F = "/mnt/user-data/outputs/Pie_Slides_Fonts_2026-10-23/fonts/"
 C = "/mnt/skills/examples/canvas-design/canvas-fonts/"
 D = "/usr/share/fonts/truetype/google-fonts/ofl/dmsans/"
@@ -134,9 +135,9 @@ def more_notes(pdf):
             notes.append((ida, f"{text}{ARROWS[arrow]}", pa))
     return notes, where
 
-HEAD = """<style>@page{size:A4;margin:0} body{margin:0} div{height:297mm;position:relative;break-after:page}
-span{position:absolute;top:9mm;font:800 7.5pt/1 Nunito;letter-spacing:.12em;text-transform:uppercase;color:#5C4436}
-.l span{left:17mm} .r span{right:17mm}</style>"""
+HEAD = """<style>@page{size:6.125in 9.25in;margin:0} body{margin:0} div{height:9.25in;position:relative;break-after:page}
+span{position:absolute;top:.6in;font:800 7.5pt/1 Nunito;letter-spacing:.12em;text-transform:uppercase;color:#5C4436}
+.l span{left:.675in} .r span{right:.675in}</style>"""
 
 async def running_heads(b, out, info):
     """The chapter's name at the top of each of its pages, except its first, on the outer side."""
@@ -170,7 +171,7 @@ async def main():
         await pg.wait_for_timeout(800)
         info = await pg.evaluate(JS_INFO)
         await pg.evaluate(JS_FILL, {k: "00" for ch in info for k in [ch["cid"]] + [s for s, _ in ch["secs"]]})
-        out = str(root / "The-Book-of-Pie.pdf")
+        out = str(root / "_book.pdf")
         await pg.pdf(path=out, prefer_css_page_size=True, print_background=True)
         await pg.evaluate(JS_BLANKS, blanks(out))
         await pg.pdf(path=out, prefer_css_page_size=True, print_background=True)
@@ -194,4 +195,15 @@ async def main():
         await pg.pdf(path=out, prefer_css_page_size=True, print_background=True)
         await running_heads(b, out, info)
         await b.close()
+    trim(out)
+
+def trim(out):
+    """KDP gets the pages with bleed and a blank first page instead of the cover."""
+    kdp = PdfWriter(clone_from=out)
+    w, h = 441, 666               # 6.125 x 9.25in; Chrome rounds the page to whole pixels
+    for pg in kdp.pages: pg.mediabox = pg.cropbox = RectangleObject((0, 0, w, h))
+    blank = PdfWriter(); blank.add_blank_page(w, h)
+    kdp.insert_page(blank.pages[0], 0); kdp.remove_page(1)
+    kdp.write(str(root / "The-Book-of-Pie-KDP.pdf"))
+    pathlib.Path(out).unlink()
 asyncio.run(main())

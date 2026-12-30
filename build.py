@@ -48,6 +48,15 @@ TOK = re.compile(r"""(?P<bc>\.::[\s\S]*?::\.)|(?P<lc>\.:[^\n]*)|(?P<str>")|(?P<s
   |(?P<num>\b\d+(?:\.\d+)?\b)|(?P<bi>\b__builtin_\w+)|(?P<id>[A-Za-z_]\w*)|(?P<p>=>|->|:=|\.\.\.|\.\.|::)
   |(?P<op>[+\-*/%<>!&|^~?$]+|==|!=)""", re.X)
 
+def lines(h):
+    """Each line in its own span, so a wrapped line can hang in print. Spans open across a line break are closed and reopened."""
+    out, open_ = [], []
+    for l in h.split("\n"):
+        body = "".join(open_) + l
+        for t in re.findall(r"<span[^>]*>|</span>", l): open_.pop() if t == "</span>" else open_.append(t)
+        out.append(f'<span class="ln">{body}{"</span>" * len(open_)}\n</span>')
+    return "".join(out)[:-8] + "</span>"
+
 def hl(code):
     out, i = [], 0
     while i < len(code):
@@ -102,7 +111,7 @@ def fence(m):
             btns += f'<a class="run" href="{PLAY}{b64(full)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Run</a>'
         cls = "code err" if run and run.startswith("error") else "code"
         if body.count("\n") > 30: cls += " long"
-        blocks.append(f'<figure class="{cls}"><div class="bar">{tags}<span class="sp"></span>{btns}</div><pre><code>{hl(body)}</code></pre></figure>')
+        blocks.append(f'<figure class="{cls}"><div class="bar">{tags}<span class="sp"></span>{btns}</div><pre><code>{lines(hl(body))}</code></pre></figure>')
     return f"\n\nPHBLOCK{n}END\n\n"
 
 import random, math
@@ -329,7 +338,7 @@ body += ('<section class="kitpage" aria-hidden="true"><h2>The starter kit</h2>'
          '<p>Examples tagged <strong>starter kit</strong> need this code above them to run in the playground. '
          'It\'s ready to copy at thebookofpie.com.</p>'
          f'<figure class="code"><div class="bar"><span class="tag kit">Starter kit</span></div>'
-         f'<pre><code>{hl(PRELUDE.strip())}</code></pre></figure>'
+         f'<pre><code>{lines(hl(PRELUDE.strip()))}</code></pre></figure>'
          '</section>\n')
 COPY = ('<section class="copypage" aria-hidden="true"><div class="cr">'
         '<p class="t">The Book of Pie</p><p>A guide to the Pie programming language</p>'
